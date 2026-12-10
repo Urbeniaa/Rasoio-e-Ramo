@@ -29,6 +29,7 @@
             --border-strong: rgba(56, 189, 248, 0.42);
             --danger: #f43f5e;
             --success: #34d399;
+            --warn: #fbbf24;
             --nav-bg: rgba(9, 12, 16, 0.78);
             --pill-text: #7dd3fc;
             --on-accent: #ffffff;
@@ -52,6 +53,7 @@
             --border-strong: rgba(2, 132, 199, 0.38);
             --danger: #e11d48;
             --success: #059669;
+            --warn: #b45309;
             --nav-bg: rgba(248, 250, 252, 0.84);
             --pill-text: #0369a1;
             --on-accent: #ffffff;
@@ -162,7 +164,7 @@
             background: var(--accent);
         }
         .page-head h1 { font-size: clamp(1.95rem, 3.8vw, 2.7rem); font-weight: 700; margin-bottom: 6px; }
-        .page-head p { color: var(--muted); font-size: 0.96rem; max-width: 640px; }
+        .page-head p { color: var(--muted); font-size: 0.96rem; max-width: 680px; }
 
         .booking-layout { display: grid; grid-template-columns: 1.32fr 0.72fr; gap: 24px; align-items: start; }
 
@@ -231,6 +233,7 @@
         .choice-btn.active { border-color: var(--accent); background: var(--accent-soft); }
         .choice-btn strong { display: block; font-size: 0.92rem; font-weight: 700; }
         .choice-btn span { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+        .choice-meta { display: inline-block; margin-top: 6px; font-size: 0.72rem; font-weight: 700; color: var(--pill-text); }
 
         .cal-top {
             display: flex;
@@ -438,7 +441,7 @@
             display: none;
         }
         .history-item {
-            padding: 8px 0;
+            padding: 9px 0;
             border-top: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
@@ -446,6 +449,19 @@
             align-items: center;
         }
         .history-item:first-of-type { border-top: none; padding-top: 4px; }
+        .status-chip {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .status-upcoming { background: rgba(52, 211, 153, 0.14); color: var(--success); }
+        .status-past { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
+        .status-cancelled { background: rgba(244, 63, 94, 0.14); color: var(--danger); }
+
         .confirmed-banner {
             display: none;
             background: var(--card);
@@ -511,10 +527,12 @@
                                 <button type="button" class="choice-btn active" data-barber="William" onclick="selectBarber(this)">
                                     <strong>William</strong>
                                     <span>Sfumature e tagli moderni</span>
+                                    <span class="choice-meta">Lun–Sab • Slot da 45 min</span>
                                 </button>
                                 <button type="button" class="choice-btn" data-barber="Nicola" onclick="selectBarber(this)">
                                     <strong>Nicola</strong>
                                     <span>Tagli classici e barba a rasoio</span>
+                                    <span class="choice-meta">Lun–Sab • Panno caldo &amp; lama</span>
                                 </button>
                             </div>
                         </div>
@@ -531,21 +549,25 @@
                         </button>
                         <div class="accordion-body">
                             <div class="option-grid" id="serviceOptions">
-                                <button type="button" class="choice-btn active" data-service="Taglio capelli" data-price="€22" onclick="selectService(this)">
+                                <button type="button" class="choice-btn active" data-service="Taglio capelli" data-price="€22" data-duration="35 min" onclick="selectService(this)">
                                     <strong>Taglio capelli</strong>
                                     <span>Consulenza, lavaggio e styling • €22</span>
+                                    <span class="choice-meta">Durata: ~35 min</span>
                                 </button>
-                                <button type="button" class="choice-btn" data-service="Rifinitura barba" data-price="€15" onclick="selectService(this)">
+                                <button type="button" class="choice-btn" data-service="Rifinitura barba" data-price="€15" data-duration="25 min" onclick="selectService(this)">
                                     <strong>Rifinitura barba</strong>
                                     <span>Panno caldo e definizione • €15</span>
+                                    <span class="choice-meta">Durata: ~25 min</span>
                                 </button>
-                                <button type="button" class="choice-btn" data-service="Taglio + Barba" data-price="€34" onclick="selectService(this)">
+                                <button type="button" class="choice-btn" data-service="Taglio + Barba" data-price="€34" data-duration="55 min" onclick="selectService(this)">
                                     <strong>Taglio + Barba</strong>
                                     <span>Pacchetto completo in salone • €34</span>
+                                    <span class="choice-meta">Durata: ~55 min</span>
                                 </button>
-                                <button type="button" class="choice-btn" data-service="Ritocco veloce" data-price="€12" onclick="selectService(this)">
+                                <button type="button" class="choice-btn" data-service="Ritocco veloce" data-price="€12" data-duration="20 min" onclick="selectService(this)">
                                     <strong>Ritocco veloce</strong>
                                     <span>Nuca, basette e contorni • €12</span>
+                                    <span class="choice-meta">Durata: ~20 min</span>
                                 </button>
                             </div>
                         </div>
@@ -617,6 +639,7 @@
                     <div class="summary-line"><span>Salone</span><strong>Rasoio &amp; Ramo</strong></div>
                     <div class="summary-line"><span>Barbiere</span><strong id="sumBarber">William</strong></div>
                     <div class="summary-line"><span>Trattamento</span><strong id="sumService">Taglio capelli</strong></div>
+                    <div class="summary-line"><span>Durata stimata</span><strong id="sumDuration">35 min</strong></div>
                     <div class="summary-line"><span>Data e ora</span><strong id="sumWhen">—</strong></div>
                     <div class="summary-line"><span>Pagamento</span><strong id="sumPayment">In salone</strong></div>
                     <div class="summary-total"><span>Totale</span><span id="sumPrice">€22</span></div>
@@ -649,12 +672,36 @@
 
         let selectedService = "Taglio capelli";
         let selectedPrice = "€22";
+        let selectedDuration = "35 min";
         let selectedBarber = "William";
 
         const barberBaseSlots = {
             William: ["09:30", "10:15", "11:00", "15:00", "16:30", "18:00"],
             Nicola: ["09:00", "10:00", "11:30", "14:30", "16:00", "17:30"]
         };
+
+        function getActiveUserEmail() {
+            try {
+                const u = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+                return u && u.email ? u.email.trim().toLowerCase() : "";
+            } catch (_) {
+                return "";
+            }
+        }
+
+        function computeBookingState(item) {
+            if (!item) return "upcoming";
+            if (item.status === "cancelled") return "cancelled";
+            if (item.date) {
+                const [y, m, d] = String(item.date).split("-").map(Number);
+                if (y && m && d) {
+                    const dt = new Date(y, m - 1, d);
+                    dt.setHours(0, 0, 0, 0);
+                    if (dt < todayObj) return "past";
+                }
+            }
+            return "upcoming";
+        }
 
         function toIsoDate(y, m, d) {
             return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -666,7 +713,7 @@
                 const list = JSON.parse(localStorage.getItem(BOOKING_HISTORY_KEY) || "[]");
                 if (Array.isArray(list)) {
                     list.forEach((item) => {
-                        if (!item || item.barber !== barber) return;
+                        if (!item || item.barber !== barber || item.status === "cancelled") return;
                         if (item.date && item.time && item.date === isoDate) {
                             booked.add(item.time);
                         } else if (typeof item.dateText === "string" && item.dateText.startsWith(`${isoDate} alle `)) {
@@ -678,7 +725,7 @@
 
             try {
                 const active = JSON.parse(localStorage.getItem(BOOKING_KEY) || "null");
-                if (active && active.barber === barber) {
+                if (active && active.barber === barber && active.status !== "cancelled") {
                     if (active.date && active.time && active.date === isoDate) {
                         booked.add(active.time);
                     } else if (typeof active.dateText === "string" && active.dateText.startsWith(`${isoDate} alle `)) {
@@ -752,6 +799,7 @@
             btn.classList.add("active");
             selectedService = btn.getAttribute("data-service");
             selectedPrice = btn.getAttribute("data-price");
+            selectedDuration = btn.getAttribute("data-duration") || "35 min";
             setFeedback("");
             updateSummary();
         }
@@ -870,6 +918,7 @@
 
             document.getElementById("sumBarber").textContent = selectedBarber;
             document.getElementById("sumService").textContent = selectedService;
+            document.getElementById("sumDuration").textContent = selectedDuration;
             document.getElementById("sumWhen").textContent = whenLabel;
             document.getElementById("sumPayment").textContent = pVal;
             document.getElementById("sumPrice").textContent = selectedPrice;
@@ -884,16 +933,26 @@
                     box.style.display = "none";
                     return;
                 }
+                const labelMap = {
+                    upcoming: { text: "In arrivo", cls: "status-upcoming" },
+                    past: { text: "Passata", cls: "status-past" },
+                    cancelled: { text: "Annullata", cls: "status-cancelled" }
+                };
                 box.style.display = "block";
-                box.innerHTML = `<strong style="color:var(--text);">Prenotazioni recenti:</strong>` + list.slice(0, 3).map((item) => `
-                    <div class="history-item">
-                        <div>
-                            <strong style="color:var(--text);">${item.service}</strong> · ${item.barber}<br>
-                            <span>${item.dateText}</span>
+                box.innerHTML = `<strong style="color:var(--text);">Storico prenotazioni:</strong>` + list.slice(0, 4).map((item) => {
+                    const st = computeBookingState(item);
+                    const badge = labelMap[st] || labelMap.upcoming;
+                    return `
+                        <div class="history-item">
+                            <div>
+                                <strong style="color:var(--text);">${item.service}</strong> · ${item.barber}
+                                <span class="status-chip ${badge.cls}">${badge.text}</span><br>
+                                <span>${item.dateText}</span>
+                            </div>
+                            <strong style="color:var(--pill-text);">${item.price}</strong>
                         </div>
-                        <strong style="color:var(--pill-text);">${item.price}</strong>
-                    </div>
-                `).join("");
+                    `;
+                }).join("");
             } catch (_) {
                 box.style.display = "none";
             }
@@ -907,12 +966,20 @@
 
             localStorage.removeItem(BOOKING_KEY);
 
-            if (active && active.createdAt) {
+            if (active) {
                 try {
                     const list = JSON.parse(localStorage.getItem(BOOKING_HISTORY_KEY) || "[]");
                     if (Array.isArray(list)) {
-                        const filtered = list.filter((item) => item.createdAt !== active.createdAt);
-                        localStorage.setItem(BOOKING_HISTORY_KEY, JSON.stringify(filtered));
+                        const updated = list.map((item) => {
+                            if (active.createdAt && item.createdAt === active.createdAt) {
+                                return { ...item, status: "cancelled" };
+                            }
+                            if (!active.createdAt && item.dateText === active.dateText && item.barber === active.barber) {
+                                return { ...item, status: "cancelled" };
+                            }
+                            return item;
+                        });
+                        localStorage.setItem(BOOKING_HISTORY_KEY, JSON.stringify(updated));
                     }
                 } catch (_) {}
             }
@@ -953,17 +1020,21 @@
             setFeedback("");
             const pVal = document.getElementById("paymentMethod").value;
             const notesVal = document.getElementById("bookNotes").value.trim();
+            const userEmail = getActiveUserEmail();
 
             const bookingObj = {
                 service: selectedService,
                 barber: selectedBarber,
+                duration: selectedDuration,
                 date: selectedDateStr,
                 time: selectedTimeSlot,
                 dateText: `${selectedDateStr} alle ${selectedTimeSlot}`,
                 payment: pVal,
                 price: selectedPrice,
                 clientName: nameVal,
+                userEmail: userEmail,
                 notes: notesVal,
+                status: "upcoming",
                 addedToCalendar: true,
                 createdAt: new Date().toISOString()
             };
