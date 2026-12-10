@@ -4,73 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prenota — Rasoio &amp; Ramo</title>
-    <meta name="description" content="Prenota il tuo rituale di taglio, barba o trattamento botanico presso Rasoio &amp; Ramo.">
+    <meta name="description" content="Prenota il tuo appuntamento di taglio o barba presso Rasoio &amp; Ramo.">
     <meta property="og:title" content="Prenota — Rasoio &amp; Ramo">
-    <meta property="og:description" content="Scegli operatore, trattamento, data e orario in un'esperienza Botanical Luxury.">
+    <meta property="og:description" content="Scegli barbiere, trattamento, data e orario in pochi clic.">
     <meta property="og:type" content="website">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%231b382a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23d4af37' font-family='Georgia,serif' font-size='20' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230284c7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='18' font-weight='700'%3ER%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0b1410;
-            --surface: #101d17;
-            --card: #15241d;
-            --card-2: #1c2f26;
-            --input-bg: #0f1b15;
-            --accent: #c59b27;
-            --accent-hover: #d8af38;
-            --accent-soft: rgba(197, 155, 39, 0.16);
-            --text: #f5efe2;
-            --muted: #a6b5ad;
-            --border: #263b31;
-            --danger: #e05260;
-            --success: #58b37c;
-            --nav-bg: rgba(11, 20, 16, 0.9);
-            --pill-text: #e2be52;
-            --on-accent: #0f1914;
+            --bg: #090c10;
+            --surface: #0f141c;
+            --card: #121822;
+            --card-2: #182130;
+            --input-bg: #0d121a;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+            --accent-secondary: #a855f7;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(148, 163, 184, 0.16);
+            --border-strong: rgba(56, 189, 248, 0.42);
+            --danger: #f43f5e;
+            --success: #34d399;
+            --nav-bg: rgba(9, 12, 16, 0.78);
+            --pill-text: #7dd3fc;
+            --on-accent: #ffffff;
+            --page-glow: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.13), transparent 46%),
+                         radial-gradient(circle at 88% 14%, rgba(168, 85, 247, 0.11), transparent 48%),
+                         var(--bg);
         }
         body.light-theme {
-            --bg: #f6f1e7;
-            --surface: #efe8d8;
-            --card: #fffdf8;
-            --card-2: #f1e8d6;
-            --input-bg: #faf6ee;
-            --accent: #8a6414;
-            --accent-hover: #6f4f0e;
-            --accent-soft: rgba(138, 100, 20, 0.14);
-            --text: #16241d;
-            --muted: #52635a;
-            --border: #ddd0b8;
-            --danger: #c62839;
-            --success: #247848;
-            --nav-bg: rgba(246, 241, 231, 0.92);
-            --pill-text: #7b5810;
-            --on-accent: #fffdf8;
+            --bg: #f8fafc;
+            --surface: #f1f5f9;
+            --card: #ffffff;
+            --card-2: #f1f5f9;
+            --input-bg: #f8fafc;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --accent-soft: rgba(2, 132, 199, 0.11);
+            --accent-secondary: #7c3aed;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: rgba(15, 23, 42, 0.11);
+            --border-strong: rgba(2, 132, 199, 0.38);
+            --danger: #e11d48;
+            --success: #059669;
+            --nav-bg: rgba(248, 250, 252, 0.84);
+            --pill-text: #0369a1;
+            --on-accent: #ffffff;
+            --page-glow: radial-gradient(circle at 15% 10%, rgba(2, 132, 199, 0.09), transparent 46%),
+                         radial-gradient(circle at 88% 14%, rgba(124, 58, 237, 0.07), transparent 48%),
+                         var(--bg);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; }
         body {
-            background-color: var(--bg);
+            background: var(--page-glow);
             color: var(--text);
-            line-height: 1.55;
+            line-height: 1.6;
+            min-height: 100vh;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
-        h1, .brand-serif {
-            font-family: "Playfair Display", Georgia, serif;
+        h1, h2, .brand {
+            font-family: "Space Grotesk", "Inter", sans-serif;
+            letter-spacing: -0.025em;
         }
+
         .nav-wrap {
             position: sticky;
             top: 0;
             z-index: 200;
             background: var(--nav-bg);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border);
         }
         .nav {
-            max-width: 1040px;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 15px 24px;
+            padding: 14px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -84,67 +98,91 @@
             color: var(--text);
             font-weight: 700;
             font-size: 1.15rem;
-            letter-spacing: 0.01em;
         }
         .brand-mark {
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            background: var(--accent);
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
             color: var(--on-accent);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
-            font-family: "Playfair Display", Georgia, serif;
-            font-size: 1.1rem;
+            font-weight: 700;
+            font-size: 0.95rem;
         }
         .nav-actions { display: flex; align-items: center; gap: 8px; }
         .nav-back {
-            background: var(--card-2);
+            background: var(--card);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 8px 13px;
-            border-radius: 10px;
+            padding: 8px 14px;
+            border-radius: 11px;
             text-decoration: none;
             font-size: 0.84rem;
-            font-weight: 600;
+            font-weight: 700;
+            transition: border-color 0.2s, background 0.2s;
         }
-        .nav-back:hover { border-color: var(--accent); background: var(--accent-soft); }
+        .nav-back:hover { border-color: var(--border-strong); background: var(--accent-soft); }
         .theme-btn {
             width: 36px;
             height: 36px;
-            border-radius: 10px;
-            background: var(--card-2);
+            border-radius: 11px;
+            background: var(--card);
             border: 1px solid var(--border);
             color: var(--pill-text);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
         }
-        .theme-btn svg { width: 18px; height: 18px; }
-        .container { max-width: 1040px; margin: 32px auto 72px; padding: 0 24px; }
-        .page-head { margin-bottom: 24px; }
-        .page-head h1 { font-size: clamp(1.9rem, 3.6vw, 2.55rem); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
-        .page-head p { color: var(--muted); font-size: 0.94rem; }
+        .theme-btn:hover { border-color: var(--border-strong); background: var(--accent-soft); }
+        .theme-btn svg { width: 17px; height: 17px; }
 
-        .booking-layout { display: grid; grid-template-columns: 1.3fr 0.72fr; gap: 24px; align-items: start; }
+        .container { max-width: 1120px; margin: 36px auto 76px; padding: 0 24px; }
+        .page-head { margin-bottom: 26px; }
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-soft);
+            border: 1px solid var(--border-strong);
+            color: var(--pill-text);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .page-badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .page-head h1 { font-size: clamp(1.95rem, 3.8vw, 2.7rem); font-weight: 700; margin-bottom: 6px; }
+        .page-head p { color: var(--muted); font-size: 0.96rem; max-width: 640px; }
+
+        .booking-layout { display: grid; grid-template-columns: 1.32fr 0.72fr; gap: 24px; align-items: start; }
 
         .accordion-step {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 20px;
             margin-bottom: 14px;
             overflow: hidden;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
-        .accordion-step.open { border-color: var(--accent); }
+        .accordion-step.open {
+            border-color: var(--border-strong);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+        }
         .accordion-header {
             width: 100%;
             background: transparent;
             border: none;
-            padding: 18px 20px;
+            padding: 18px 22px;
             color: var(--text);
             display: flex;
             align-items: center;
@@ -152,30 +190,47 @@
             gap: 12px;
             cursor: pointer;
             text-align: left;
+            transition: background 0.18s;
         }
         .accordion-header:hover { background: var(--card-2); }
         .accordion-title-wrap { display: flex; flex-direction: column; gap: 2px; }
-        .accordion-kicker { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--pill-text); font-weight: 700; }
+        .accordion-kicker {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--pill-text);
+            font-weight: 800;
+        }
         .accordion-heading { font-size: 1rem; font-weight: 700; }
-        .accordion-value { font-size: 0.84rem; color: var(--muted); font-weight: 600; text-align: right; }
-        .accordion-body { display: none; padding: 16px 20px 20px; border-top: 1px solid var(--border); }
+        .accordion-value {
+            font-size: 0.82rem;
+            color: var(--pill-text);
+            background: var(--accent-soft);
+            border: 1px solid var(--border-strong);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-align: right;
+            white-space: nowrap;
+        }
+        .accordion-body { display: none; padding: 18px 22px 22px; border-top: 1px solid var(--border); }
         .accordion-step.open .accordion-body { display: block; }
 
         .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .choice-btn {
             background: var(--input-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 13px 14px;
+            border-radius: 14px;
+            padding: 14px 16px;
             color: var(--text);
             text-align: left;
             cursor: pointer;
-            transition: border-color 0.2s, background 0.2s;
+            transition: border-color 0.2s, background 0.2s, transform 0.15s;
         }
-        .choice-btn:hover { border-color: var(--accent); }
+        .choice-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
         .choice-btn.active { border-color: var(--accent); background: var(--accent-soft); }
-        .choice-btn strong { display: block; font-size: 0.9rem; font-weight: 700; }
-        .choice-btn span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+        .choice-btn strong { display: block; font-size: 0.92rem; font-weight: 700; }
+        .choice-btn span { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
 
         .cal-top {
             display: flex;
@@ -185,19 +240,20 @@
             margin-bottom: 14px;
             flex-wrap: wrap;
         }
-        .cal-month-label { font-weight: 700; font-size: 0.96rem; text-transform: capitalize; }
+        .cal-month-label { font-weight: 700; font-size: 0.98rem; text-transform: capitalize; }
         .cal-nav-group { display: flex; align-items: center; gap: 6px; }
         .cal-nav-btn {
             background: var(--card-2);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 6px 10px;
-            border-radius: 9px;
+            padding: 6px 11px;
+            border-radius: 10px;
             font-size: 0.8rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
         }
-        .cal-nav-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+        .cal-nav-btn:hover { border-color: var(--border-strong); background: var(--accent-soft); }
         .cal-weekdays {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
@@ -218,7 +274,7 @@
             min-height: 54px;
             background: var(--input-bg);
             border: 1px solid var(--border);
-            border-radius: 11px;
+            border-radius: 12px;
             padding: 6px 4px;
             color: var(--text);
             cursor: pointer;
@@ -229,9 +285,9 @@
             gap: 3px;
             transition: border-color 0.15s, background 0.15s;
         }
-        .cal-day-btn:hover:not(:disabled) { border-color: var(--accent); }
+        .cal-day-btn:hover:not(:disabled) { border-color: var(--border-strong); }
         .cal-day-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
-        .cal-day-btn.soldout { border-color: rgba(224, 82, 96, 0.45); }
+        .cal-day-btn.soldout { border-color: rgba(244, 63, 94, 0.45); }
         .cal-day-btn:disabled { opacity: 0.35; cursor: not-allowed; }
         .cal-day-num { font-size: 0.86rem; font-weight: 700; line-height: 1.1; }
         .soldout-badge {
@@ -253,26 +309,31 @@
             flex-shrink: 0;
         }
 
-        .slots-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+        .slots-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
         .slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .slot-btn {
             background: var(--input-bg);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 11px;
             padding: 10px 8px;
             color: var(--text);
             font-size: 0.84rem;
             font-weight: 700;
             cursor: pointer;
             text-align: center;
+            transition: all 0.15s;
         }
-        .slot-btn:hover { border-color: var(--accent); }
-        .slot-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+        .slot-btn:hover { border-color: var(--border-strong); }
+        .slot-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border-color: transparent;
+            color: var(--on-accent);
+        }
         .soldout-notice {
-            background: rgba(224, 82, 96, 0.1);
-            border: 1px solid rgba(224, 82, 96, 0.35);
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.35);
             color: var(--danger);
-            border-radius: 12px;
+            border-radius: 13px;
             padding: 12px 14px;
             font-size: 0.84rem;
             font-weight: 600;
@@ -288,50 +349,70 @@
             width: 100%;
             background: var(--input-bg);
             border: 1px solid var(--border);
-            border-radius: 11px;
+            border-radius: 12px;
             padding: 11px 13px;
             color: var(--text);
             font-size: 0.88rem;
             outline: none;
+            transition: border-color 0.2s;
         }
         .field-group input:focus, .field-group select:focus { border-color: var(--accent); }
 
         .summary-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 22px;
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
         }
-        .card-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--pill-text); font-weight: 700; margin-bottom: 14px; }
+        .card-title {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--pill-text);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
         .summary-line { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 10px; gap: 10px; }
         .summary-line span:first-child { color: var(--muted); }
-        .summary-total { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 10px; display: flex; justify-content: space-between; font-weight: 700; font-size: 1.02rem; }
+        .summary-total {
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+        .summary-total span:last-child { color: var(--pill-text); }
         .btn-primary {
             width: 100%;
             padding: 14px 20px;
             border: none;
-            border-radius: 12px;
-            background: var(--accent);
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
             color: var(--on-accent);
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             font-weight: 700;
             cursor: pointer;
-            margin-top: 14px;
+            margin-top: 16px;
+            transition: transform 0.15s, filter 0.2s;
         }
-        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
         .btn-secondary-sm {
             background: var(--card-2);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 7px 11px;
-            border-radius: 9px;
-            font-size: 0.78rem;
-            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
             cursor: pointer;
             text-decoration: none;
             display: inline-block;
+            transition: border-color 0.2s, background 0.2s;
         }
-        .btn-secondary-sm:hover { border-color: var(--accent); }
+        .btn-secondary-sm:hover { border-color: var(--border-strong); background: var(--accent-soft); }
         .feedback-box {
             display: none;
             border-radius: 12px;
@@ -342,15 +423,15 @@
         }
         .feedback-box.error {
             display: block;
-            background: rgba(224, 82, 96, 0.12);
-            border: 1px solid rgba(224, 82, 96, 0.4);
+            background: rgba(244, 63, 94, 0.12);
+            border: 1px solid rgba(244, 63, 94, 0.4);
             color: var(--danger);
         }
         .style-box, .history-box {
             background: var(--card-2);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 12px 14px;
+            border-radius: 15px;
+            padding: 13px 15px;
             margin-top: 14px;
             font-size: 0.8rem;
             color: var(--muted);
@@ -368,15 +449,16 @@
         .confirmed-banner {
             display: none;
             background: var(--card);
-            border: 1px solid var(--accent);
-            border-radius: 18px;
+            border: 1px solid var(--border-strong);
+            border-radius: 20px;
             padding: 20px 22px;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
         .banner-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
         @media (max-width: 840px) {
             .booking-layout, .option-grid, .form-grid { grid-template-columns: 1fr; }
             .slots-grid { grid-template-columns: repeat(2, 1fr); }
+            .accordion-header { flex-wrap: wrap; }
         }
     </style>
 </head>
@@ -385,7 +467,7 @@
         <nav class="nav">
             <a href="index.html" class="brand">
                 <span class="brand-mark">R</span>
-                <span class="brand-serif">Rasoio &amp; Ramo</span>
+                <span>Rasoio &amp; Ramo</span>
             </a>
             <div class="nav-actions">
                 <button type="button" class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Cambia luminosità">
@@ -398,8 +480,9 @@
 
     <main class="container">
         <div class="page-head">
+            <div class="page-badge"><span class="page-badge-dot"></span><span>Rasoio &amp; Ramo • Booking</span></div>
             <h1>Prenota un appuntamento</h1>
-            <p>Apri una sezione alla volta: scegli l'operatore, il trattamento oppure la data e l'orario sul calendario.</p>
+            <p>Apri una sezione alla volta: scegli il barbiere, il trattamento oppure la data e l'orario sul calendario.</p>
         </div>
 
         <div class="confirmed-banner" id="confirmedBanner">
@@ -414,12 +497,12 @@
         <form id="bookingForm" onsubmit="submitBooking(event)">
             <div class="booking-layout">
                 <div>
-                    <!-- 1. OPERATORE -->
+                    <!-- 1. BARBIERE -->
                     <div class="accordion-step" id="stepBarber">
                         <button type="button" class="accordion-header" onclick="toggleAccordion('stepBarber')">
                             <div class="accordion-title-wrap">
-                                <span class="accordion-kicker">Step 1</span>
-                                <span class="accordion-heading">Operatore / Barbiere</span>
+                                <span class="accordion-kicker">Step 01</span>
+                                <span class="accordion-heading">Barbiere</span>
                             </div>
                             <span class="accordion-value" id="headerBarberVal">William</span>
                         </button>
@@ -441,7 +524,7 @@
                     <div class="accordion-step" id="stepService">
                         <button type="button" class="accordion-header" onclick="toggleAccordion('stepService')">
                             <div class="accordion-title-wrap">
-                                <span class="accordion-kicker">Step 2</span>
+                                <span class="accordion-kicker">Step 02</span>
                                 <span class="accordion-heading">Trattamento capelli e barba</span>
                             </div>
                             <span class="accordion-value" id="headerServiceVal">Taglio capelli • €22</span>
@@ -472,7 +555,7 @@
                     <div class="accordion-step open" id="stepDateTime">
                         <button type="button" class="accordion-header" onclick="toggleAccordion('stepDateTime')">
                             <div class="accordion-title-wrap">
-                                <span class="accordion-kicker">Step 3</span>
+                                <span class="accordion-kicker">Step 03</span>
                                 <span class="accordion-heading">Data e ora</span>
                             </div>
                             <span class="accordion-value" id="headerDateTimeVal">Seleziona giorno e orario</span>
@@ -493,7 +576,7 @@
                             </div>
                             <div class="cal-days-grid" id="calDaysGrid"></div>
 
-                            <div class="slots-label" id="slotsTitle">Orari disponibili per l'operatore</div>
+                            <div class="slots-label" id="slotsTitle">Orari disponibili per il barbiere</div>
                             <div id="slotsContainer"></div>
                         </div>
                     </div>
@@ -502,7 +585,7 @@
                     <div class="accordion-step" id="stepDetails">
                         <button type="button" class="accordion-header" onclick="toggleAccordion('stepDetails')">
                             <div class="accordion-title-wrap">
-                                <span class="accordion-kicker">Step 4</span>
+                                <span class="accordion-kicker">Step 04</span>
                                 <span class="accordion-heading">Dati cliente e pagamento</span>
                             </div>
                             <span class="accordion-value" id="headerPaymentVal">In salone</span>
@@ -522,8 +605,8 @@
                                 </div>
                             </div>
                             <div class="field-group" style="margin-bottom:0;">
-                                <label for="bookNotes">Note per l'operatore (opzionale)</label>
-                                <input type="text" id="bookNotes" placeholder="Es. sfumatura bassa, panno caldo">
+                                <label for="bookNotes">Note per il barbiere (opzionale)</label>
+                                <input type="text" id="bookNotes" placeholder="Es. low fade, panno caldo">
                             </div>
                         </div>
                     </div>
@@ -532,7 +615,7 @@
                 <aside class="summary-card">
                     <div class="card-title">Riepilogo appuntamento</div>
                     <div class="summary-line"><span>Salone</span><strong>Rasoio &amp; Ramo</strong></div>
-                    <div class="summary-line"><span>Operatore</span><strong id="sumBarber">William</strong></div>
+                    <div class="summary-line"><span>Barbiere</span><strong id="sumBarber">William</strong></div>
                     <div class="summary-line"><span>Trattamento</span><strong id="sumService">Taglio capelli</strong></div>
                     <div class="summary-line"><span>Data e ora</span><strong id="sumWhen">—</strong></div>
                     <div class="summary-line"><span>Pagamento</span><strong id="sumPayment">In salone</strong></div>
@@ -568,7 +651,6 @@
         let selectedPrice = "€22";
         let selectedBarber = "William";
 
-        // Tutte le fasce orarie base per operatore: un giorno diventa Sold out solo quando tutte queste ore sono occupate
         const barberBaseSlots = {
             William: ["09:30", "10:15", "11:00", "15:00", "16:30", "18:00"],
             Nicola: ["09:00", "10:00", "11:30", "14:30", "16:00", "17:30"]
@@ -615,7 +697,6 @@
             return base.filter((slot) => !booked.has(slot));
         }
 
-        // Sold out solo quando non resta più nemmeno un orario disponibile per quell'operatore in quel giorno
         function isSoldOutForBarber(barber, isoDate) {
             return getAvailableSlots(barber, isoDate).length === 0;
         }
