@@ -568,6 +568,7 @@
         let selectedPrice = "€22";
         let selectedBarber = "William";
 
+        // Tutte le fasce orarie base per operatore: un giorno diventa Sold out solo quando tutte queste ore sono occupate
         const barberBaseSlots = {
             William: ["09:30", "10:15", "11:00", "15:00", "16:30", "18:00"],
             Nicola: ["09:00", "10:00", "11:30", "14:30", "16:00", "17:30"]
@@ -577,21 +578,46 @@
             return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
         }
 
-        function isSoldOutForBarber(barber, y, m, d) {
-            const date = new Date(y, m, d);
-            const dayOfWeek = date.getDay();
-            if (dayOfWeek === 0 || dayOfWeek === 1) return true;
-            const seed = (y * 37 + (m + 1) * 13 + d * 7 + (barber === "Nicola" ? 5 : 2)) % 9;
-            return seed === 0;
+        function getBookedSlotsSet(barber, isoDate) {
+            const booked = new Set();
+            try {
+                const list = JSON.parse(localStorage.getItem(BOOKING_HISTORY_KEY) || "[]");
+                if (Array.isArray(list)) {
+                    list.forEach((item) => {
+                        if (!item || item.barber !== barber) return;
+                        if (item.date && item.time && item.date === isoDate) {
+                            booked.add(item.time);
+                        } else if (typeof item.dateText === "string" && item.dateText.startsWith(`${isoDate} alle `)) {
+                            booked.add(item.dateText.split(" alle ")[1].trim());
+                        }
+                    });
+                }
+            } catch (_) {}
+
+            try {
+                const active = JSON.parse(localStorage.getItem(BOOKING_KEY) || "null");
+                if (active && active.barber === barber) {
+                    if (active.date && active.time && active.date === isoDate) {
+                        booked.add(active.time);
+                    } else if (typeof active.dateText === "string" && active.dateText.startsWith(`${isoDate} alle `)) {
+                        booked.add(active.dateText.split(" alle ")[1].trim());
+                    }
+                }
+            } catch (_) {}
+
+            return booked;
         }
 
         function getAvailableSlots(barber, isoDate) {
             if (!isoDate) return [];
-            const [y, m, d] = isoDate.split("-").map(Number);
-            if (isSoldOutForBarber(barber, y, m - 1, d)) return [];
             const base = barberBaseSlots[barber] || barberBaseSlots.William;
-            const offset = (d + (barber === "Nicola" ? 1 : 0)) % base.length;
-            return base.filter((_, idx) => idx !== offset);
+            const booked = getBookedSlotsSet(barber, isoDate);
+            return base.filter((slot) => !booked.has(slot));
+        }
+
+        // Sold out solo quando non resta più nemmeno un orario disponibile per quell'operatore in quel giorno
+        function isSoldOutForBarber(barber, isoDate) {
+            return getAvailableSlots(barber, isoDate).length === 0;
         }
 
         function setFeedback(message) {
@@ -683,7 +709,7 @@
                 cellDate.setHours(0, 0, 0, 0);
                 const iso = toIsoDate(viewYear, viewMonth, day);
                 const isPast = cellDate < todayObj;
-                const soldOut = !isPast && isSoldOutForBarber(selectedBarber, viewYear, viewMonth, day);
+                const soldOut = !isPast && isSoldOutForBarber(selectedBarber, iso);
 
                 const btn = document.createElement("button");
                 btn.type = "button";
@@ -732,7 +758,7 @@
                 container.innerHTML = `
                     <div class="soldout-notice">
                         <span class="soldout-dot"></span>
-                        <span>Sold out per ${selectedBarber} in questa data. Scegli un altro giorno sul calendario.</span>
+                        <span>Sold out: tutte le fasce orarie di ${selectedBarber} in questa data sono già occupate.</span>
                     </div>
                 `;
                 return;
@@ -793,9 +819,28 @@
         }
 
         function cancelActiveBooking() {
+            let active = null;
+            try {
+                active = JSON.parse(localStorage.getItem(BOOKING_KEY) || "null");
+            } catch (_) {}
+
             localStorage.removeItem(BOOKING_KEY);
+
+            if (active && active.createdAt) {
+                try {
+                    const list = JSON.parse(localStorage.getItem(BOOKING_HISTORY_KEY) || "[]");
+                    if (Array.isArray(list)) {
+                        const filtered = list.filter((item) => item.createdAt !== active.createdAt);
+                        localStorage.setItem(BOOKING_HISTORY_KEY, JSON.stringify(filtered));
+                    }
+                } catch (_) {}
+            }
+
             document.getElementById("confirmedBanner").style.display = "none";
             setFeedback("");
+            renderCalendar();
+            renderSlotsForSelectedDate();
+            renderBookingHistory();
         }
 
         function submitBooking(e) {
@@ -815,6 +860,15 @@
                 return;
             }
 
+            if (!getAvailableSlots(selectedBarber, selectedDateStr).includes(selectedTimeSlot)) {
+                selectedTimeSlot = null;
+                renderCalendar();
+                renderSlotsForSelectedDate();
+                updateSummary();
+                setFeedback("Questo orario non è più disponibile per la data selezionata.");
+                return;
+            }
+
             setFeedback("");
             const pVal = document.getElementById("paymentMethod").value;
             const notesVal = document.getElementById("bookNotes").value.trim();
@@ -822,6 +876,8 @@
             const bookingObj = {
                 service: selectedService,
                 barber: selectedBarber,
+                date: selectedDateStr,
+                time: selectedTimeSlot,
                 dateText: `${selectedDateStr} alle ${selectedTimeSlot}`,
                 payment: pVal,
                 price: selectedPrice,
@@ -835,14 +891,18 @@
 
             try {
                 const prev = JSON.parse(localStorage.getItem(BOOKING_HISTORY_KEY) || "[]");
-                const nextList = [bookingObj, ...(Array.isArray(prev) ? prev : [])].slice(0, 10);
+                const nextList = [bookingObj, ...(Array.isArray(prev) ? prev : [])].slice(0, 50);
                 localStorage.setItem(BOOKING_HISTORY_KEY, JSON.stringify(nextList));
             } catch (_) {}
 
+            selectedTimeSlot = null;
             document.getElementById("confirmedSummaryText").textContent =
-                `${nameVal} — ${selectedService} con ${selectedBarber} (${selectedDateStr} alle ${selectedTimeSlot}, ${selectedPrice}).`;
+                `${nameVal} — ${selectedService} con ${selectedBarber} (${bookingObj.dateText}, ${selectedPrice}).`;
             document.getElementById("confirmedBanner").style.display = "block";
+            renderCalendar();
+            renderSlotsForSelectedDate();
             renderBookingHistory();
+            updateSummary();
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
@@ -850,11 +910,16 @@
             if (localStorage.getItem(THEME_KEY) === "light") document.body.classList.add("light-theme");
             updateThemeIcon();
 
-            for (let day = todayObj.getDate(); day <= new Date(viewYear, viewMonth + 1, 0).getDate(); day++) {
-                if (!isSoldOutForBarber(selectedBarber, viewYear, viewMonth, day)) {
-                    selectedDateStr = toIsoDate(viewYear, viewMonth, day);
+            const daysInCurrentMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+            for (let day = todayObj.getDate(); day <= daysInCurrentMonth; day++) {
+                const candidateIso = toIsoDate(viewYear, viewMonth, day);
+                if (!isSoldOutForBarber(selectedBarber, candidateIso)) {
+                    selectedDateStr = candidateIso;
                     break;
                 }
+            }
+            if (!selectedDateStr) {
+                selectedDateStr = toIsoDate(viewYear, viewMonth, todayObj.getDate());
             }
 
             try {
