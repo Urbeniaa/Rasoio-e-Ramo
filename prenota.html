@@ -4,11 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prenota — Rasoio &amp; Ramo</title>
-    <meta name="description" content="Prenota il tuo appuntamento di taglio o barba presso Rasoio &amp; Ramo.">
-    <meta property="og:title" content="Prenota — Rasoio &amp; Ramo">
-    <meta property="og:description" content="Scegli barbiere, trattamento, data e orario in pochi clic.">
-    <meta property="og:type" content="website">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230284c7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='18' font-weight='700'%3ER%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -29,13 +24,11 @@
             --border-strong: rgba(56, 189, 248, 0.42);
             --danger: #f43f5e;
             --success: #34d399;
-            --warn: #fbbf24;
             --nav-bg: rgba(9, 12, 16, 0.78);
             --pill-text: #7dd3fc;
-            --on-accent: #ffffff;
-            --page-glow: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.13), transparent 46%),
-                         radial-gradient(circle at 88% 14%, rgba(168, 85, 247, 0.11), transparent 48%),
-                         var(--bg);
+            --dropdown-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+            --font-display: "Space Grotesk", "Inter", sans-serif;
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
         }
         body.light-theme {
             --bg: #f8fafc;
@@ -53,24 +46,19 @@
             --border-strong: rgba(2, 132, 199, 0.38);
             --danger: #e11d48;
             --success: #059669;
-            --warn: #b45309;
             --nav-bg: rgba(248, 250, 252, 0.84);
             --pill-text: #0369a1;
-            --on-accent: #ffffff;
-            --page-glow: radial-gradient(circle at 15% 10%, rgba(2, 132, 199, 0.09), transparent 46%),
-                         radial-gradient(circle at 88% 14%, rgba(124, 58, 237, 0.07), transparent 48%),
-                         var(--bg);
+            --dropdown-shadow: 0 20px 44px rgba(15, 23, 42, 0.12);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); }
         body {
-            background: var(--page-glow);
+            background: var(--bg);
             color: var(--text);
             line-height: 1.6;
-            min-height: 100vh;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
-        h1, h2, .brand {
-            font-family: "Space Grotesk", "Inter", sans-serif;
+        h1, h2, h3, .brand {
+            font-family: var(--font-display);
             letter-spacing: -0.025em;
         }
 
@@ -84,13 +72,13 @@
             border-bottom: 1px solid var(--border);
         }
         .nav {
-            max-width: 1120px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 14px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 14px;
         }
         .brand {
             display: flex;
@@ -106,379 +94,376 @@
             height: 34px;
             border-radius: 10px;
             background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-            color: var(--on-accent);
+            color: #fff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 0.95rem;
         }
-        .nav-actions { display: flex; align-items: center; gap: 8px; }
-        .nav-back {
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-home-link {
+            text-decoration: none;
+            color: var(--text);
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 11px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+        .back-home-link:hover { border-color: var(--border-strong); background: var(--accent-soft); }
+        .theme-btn, .lang-trigger {
             background: var(--card);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 8px 14px;
-            border-radius: 11px;
-            text-decoration: none;
-            font-size: 0.84rem;
-            font-weight: 700;
-            transition: border-color 0.2s, background 0.2s;
-        }
-        .nav-back:hover { border-color: var(--border-strong); background: var(--accent-soft); }
-        .theme-btn {
-            width: 36px;
             height: 36px;
+            padding: 0 11px;
             border-radius: 11px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            color: var(--pill-text);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            transition: border-color 0.2s, background 0.2s;
-        }
-        .theme-btn:hover { border-color: var(--border-strong); background: var(--accent-soft); }
-        .theme-btn svg { width: 17px; height: 17px; }
-
-        .container { max-width: 1120px; margin: 36px auto 76px; padding: 0 24px; }
-        .page-head { margin-bottom: 26px; }
-        .page-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--accent-soft);
-            border: 1px solid var(--border-strong);
-            color: var(--pill-text);
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 0.74rem;
+            gap: 6px;
+            font-size: 0.82rem;
             font-weight: 700;
-            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.2s;
         }
-        .page-badge-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent);
+        .theme-btn:hover, .lang-trigger:hover { border-color: var(--border-strong); background: var(--accent-soft); }
+        .theme-btn svg { width: 17px; height: 17px; color: var(--pill-text); }
+        .lang-picker { position: relative; }
+        .lang-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 170px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 6px;
+            box-shadow: var(--dropdown-shadow);
+            display: none;
+            flex-direction: column;
+            gap: 3px;
+            z-index: 300;
         }
-        .page-head h1 { font-size: clamp(1.95rem, 3.8vw, 2.7rem); font-weight: 700; margin-bottom: 6px; }
-        .page-head p { color: var(--muted); font-size: 0.96rem; max-width: 680px; }
+        .lang-picker.open .lang-menu { display: flex; }
+        .lang-option {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            padding: 8px 10px;
+            border-radius: 9px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+        .lang-option:hover { background: var(--card-2); }
+        .lang-option.active { background: var(--accent-soft); color: var(--pill-text); }
 
-        .booking-layout { display: grid; grid-template-columns: 1.32fr 0.72fr; gap: 24px; align-items: start; }
+        .page-wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 36px 24px 76px;
+        }
+        .page-head {
+            margin-bottom: 28px;
+        }
+        .eyebrow {
+            font-size: 0.74rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--pill-text);
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .page-head h1 {
+            font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+            margin-bottom: 6px;
+        }
+        .page-head p { color: var(--muted); font-size: 0.96rem; }
 
-        .accordion-step {
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 24px;
+            align-items: start;
+        }
+        .step-box {
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 20px;
-            margin-bottom: 14px;
-            overflow: hidden;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            padding: 22px;
+            margin-bottom: 18px;
         }
-        .accordion-step.open {
-            border-color: var(--border-strong);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
-        }
-        .accordion-header {
-            width: 100%;
-            background: transparent;
-            border: none;
-            padding: 18px 22px;
-            color: var(--text);
+        .step-head {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            cursor: pointer;
-            text-align: left;
-            transition: background 0.18s;
+            gap: 10px;
+            margin-bottom: 16px;
         }
-        .accordion-header:hover { background: var(--card-2); }
-        .accordion-title-wrap { display: flex; flex-direction: column; gap: 2px; }
-        .accordion-kicker {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--pill-text);
-            font-weight: 800;
-        }
-        .accordion-heading { font-size: 1rem; font-weight: 700; }
-        .accordion-value {
-            font-size: 0.82rem;
-            color: var(--pill-text);
+        .step-num {
             background: var(--accent-soft);
             border: 1px solid var(--border-strong);
-            padding: 5px 11px;
-            border-radius: 999px;
-            font-weight: 700;
-            text-align: right;
-            white-space: nowrap;
+            color: var(--pill-text);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 8px;
         }
-        .accordion-body { display: none; padding: 18px 22px 22px; border-top: 1px solid var(--border); }
-        .accordion-step.open .accordion-body { display: block; }
+        .step-head h2 { font-size: 1.15rem; }
 
-        .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .choice-btn {
+        .choice-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .choice-card {
+            background: var(--card-2);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: left;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.18s;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .choice-card:hover { border-color: var(--border-strong); }
+        .choice-card.selected {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent) inset;
+        }
+        .choice-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .choice-price {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--pill-text);
+        }
+        .choice-sub {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .date-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .date-input {
             background: var(--input-bg);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 14px 16px;
             color: var(--text);
-            text-align: left;
-            cursor: pointer;
-            transition: border-color 0.2s, background 0.2s, transform 0.15s;
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            outline: none;
         }
-        .choice-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-        .choice-btn.active { border-color: var(--accent); background: var(--accent-soft); }
-        .choice-btn strong { display: block; font-size: 0.92rem; font-weight: 700; }
-        .choice-btn span { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
-        .choice-meta { display: inline-block; margin-top: 6px; font-size: 0.72rem; font-weight: 700; color: var(--pill-text); }
+        .date-input:focus { border-color: var(--accent); }
+        .closed-note {
+            font-size: 0.84rem;
+            color: var(--danger);
+            font-weight: 700;
+            display: none;
+        }
 
-        .cal-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 9px;
         }
-        .cal-month-label { font-weight: 700; font-size: 0.98rem; text-transform: capitalize; }
-        .cal-nav-group { display: flex; align-items: center; gap: 6px; }
-        .cal-nav-btn {
+        .slot-btn {
             background: var(--card-2);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 6px 11px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: border-color 0.2s, background 0.2s;
-        }
-        .cal-nav-btn:hover { border-color: var(--border-strong); background: var(--accent-soft); }
-        .cal-weekdays {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 6px;
-            margin-bottom: 6px;
-            text-align: center;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--muted);
-        }
-        .cal-days-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 6px;
-            margin-bottom: 18px;
-        }
-        .cal-day-btn {
-            min-height: 54px;
-            background: var(--input-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 6px 4px;
-            color: var(--text);
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            transition: border-color 0.15s, background 0.15s;
-        }
-        .cal-day-btn:hover:not(:disabled) { border-color: var(--border-strong); }
-        .cal-day-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
-        .cal-day-btn.soldout { border-color: rgba(244, 63, 94, 0.45); }
-        .cal-day-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-        .cal-day-num { font-size: 0.86rem; font-weight: 700; line-height: 1.1; }
-        .soldout-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            font-size: 0.6rem;
-            font-weight: 700;
-            color: var(--danger);
-            line-height: 1;
-            white-space: nowrap;
-        }
-        .soldout-dot {
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: var(--danger);
-            display: inline-block;
-            flex-shrink: 0;
-        }
-
-        .slots-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
-        .slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .slot-btn {
-            background: var(--input-bg);
-            border: 1px solid var(--border);
-            border-radius: 11px;
             padding: 10px 8px;
-            color: var(--text);
-            font-size: 0.84rem;
+            border-radius: 11px;
+            font-size: 0.86rem;
             font-weight: 700;
             cursor: pointer;
-            text-align: center;
-            transition: all 0.15s;
+            transition: 0.16s;
         }
-        .slot-btn:hover { border-color: var(--border-strong); }
-        .slot-btn.active {
+        .slot-btn:hover:not(:disabled) { border-color: var(--border-strong); }
+        .slot-btn.selected {
             background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
             border-color: transparent;
-            color: var(--on-accent);
+            color: #fff;
         }
-        .soldout-notice {
-            background: rgba(244, 63, 94, 0.1);
-            border: 1px solid rgba(244, 63, 94, 0.35);
-            color: var(--danger);
-            border-radius: 13px;
-            padding: 12px 14px;
-            font-size: 0.84rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .slot-btn:disabled {
+            opacity: 0.36;
+            cursor: not-allowed;
+            text-decoration: line-through;
         }
 
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .field-group { margin-bottom: 12px; }
-        .field-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
-        .field-group input, .field-group select {
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .field { margin-bottom: 12px; }
+        .field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .field input, .field textarea {
             width: 100%;
             background: var(--input-bg);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 11px 13px;
             color: var(--text);
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             outline: none;
-            transition: border-color 0.2s;
         }
-        .field-group input:focus, .field-group select:focus { border-color: var(--accent); }
+        .field input:focus, .field textarea:focus { border-color: var(--accent); }
+        .style-autofill-tag {
+            display: none;
+            font-size: 0.76rem;
+            color: var(--pill-text);
+            font-weight: 700;
+            margin-top: 4px;
+        }
 
         .summary-card {
+            position: sticky;
+            top: 86px;
             background: var(--card);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-strong);
             border-radius: 22px;
-            padding: 24px;
-            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+            padding: 22px;
         }
-        .card-title {
-            font-size: 0.74rem;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--pill-text);
-            font-weight: 800;
-            margin-bottom: 16px;
+        .summary-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 14px;
         }
-        .summary-line { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 10px; gap: 10px; }
-        .summary-line span:first-child { color: var(--muted); }
-        .summary-total {
-            border-top: 1px solid var(--border);
-            padding-top: 14px;
-            margin-top: 12px;
+        .sum-line {
             display: flex;
             justify-content: space-between;
-            font-weight: 700;
-            font-size: 1.05rem;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
         }
-        .summary-total span:last-child { color: var(--pill-text); }
-        .btn-primary {
+        .sum-line span:first-child { color: var(--muted); }
+        .sum-line strong { text-align: right; }
+        .sum-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 16px 0 18px;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+        .sum-total span:last-child {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--pill-text);
+        }
+        .btn-confirm {
             width: 100%;
-            padding: 14px 20px;
+            padding: 14px 18px;
             border: none;
             border-radius: 13px;
             background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-            color: var(--on-accent);
-            font-size: 0.94rem;
-            font-weight: 700;
+            color: #fff;
+            font-size: 0.96rem;
+            font-weight: 800;
             cursor: pointer;
-            margin-top: 16px;
-            transition: transform 0.15s, filter 0.2s;
+            transition: filter 0.2s, transform 0.15s;
         }
-        .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
-        .btn-secondary-sm {
-            background: var(--card-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            transition: border-color 0.2s, background 0.2s;
-        }
-        .btn-secondary-sm:hover { border-color: var(--border-strong); background: var(--accent-soft); }
-        .feedback-box {
-            display: none;
-            border-radius: 12px;
-            padding: 12px 14px;
-            margin-top: 12px;
-            font-size: 0.84rem;
-            font-weight: 600;
-        }
-        .feedback-box.error {
-            display: block;
-            background: rgba(244, 63, 94, 0.12);
-            border: 1px solid rgba(244, 63, 94, 0.4);
+        .btn-confirm:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .err-text {
             color: var(--danger);
+            font-size: 0.83rem;
+            font-weight: 700;
+            margin-top: 10px;
+            min-height: 18px;
         }
-        .style-box, .history-box {
+
+        .success-panel {
+            display: none;
+            max-width: 600px;
+            margin: 24px auto;
+            background: var(--card);
+            border: 1px solid var(--border-strong);
+            border-radius: 24px;
+            padding: 32px 26px;
+            text-align: center;
+        }
+        .success-panel.show { display: block; }
+        .success-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: rgba(52, 211, 153, 0.16);
+            color: var(--success);
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+        .success-details {
             background: var(--card-2);
             border: 1px solid var(--border);
             border-radius: 15px;
-            padding: 13px 15px;
-            margin-top: 14px;
-            font-size: 0.8rem;
-            color: var(--muted);
-            display: none;
+            padding: 16px;
+            margin: 18px 0 22px;
+            text-align: left;
+            font-size: 0.9rem;
         }
-        .history-item {
-            padding: 9px 0;
-            border-top: 1px solid var(--border);
+        .success-actions {
             display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
         }
-        .history-item:first-of-type { border-top: none; padding-top: 4px; }
-        .status-chip {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 800;
-            padding: 2px 7px;
-            border-radius: 999px;
-            margin-left: 6px;
-            vertical-align: middle;
+        .btn-outline {
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: var(--card-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
         }
-        .status-upcoming { background: rgba(52, 211, 153, 0.14); color: var(--success); }
-        .status-past { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
-        .status-cancelled { background: rgba(244, 63, 94, 0.14); color: var(--danger); }
+        .btn-outline:hover { border-color: var(--border-strong); }
 
-        .confirmed-banner {
-            display: none;
-            background: var(--card);
-            border: 1px solid var(--border-strong);
-            border-radius: 20px;
-            padding: 20px 22px;
-            margin-bottom: 24px;
+        @media (max-width: 920px) {
+            .booking-layout { grid-template-columns: 1fr; }
+            .summary-card { position: static; }
         }
-        .banner-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-        @media (max-width: 840px) {
-            .booking-layout, .option-grid, .form-grid { grid-template-columns: 1fr; }
-            .slots-grid { grid-template-columns: repeat(2, 1fr); }
-            .accordion-header { flex-wrap: wrap; }
+        @media (max-width: 560px) {
+            .choice-grid-2, .form-grid { grid-template-columns: 1fr; }
+            .slots-grid { grid-template-columns: repeat(3, 1fr); }
         }
     </style>
 </head>
 <body>
+
     <div class="nav-wrap">
         <nav class="nav">
             <a href="index.html" class="brand">
@@ -486,173 +471,157 @@
                 <span>Rasoio &amp; Ramo</span>
             </a>
             <div class="nav-actions">
-                <button type="button" class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Cambia luminosità">
+                <div class="lang-picker" id="langPicker">
+                    <button type="button" class="lang-trigger" onclick="toggleLangMenu(event)">
+                        <span id="currentLangCode">IT</span>
+                    </button>
+                    <div class="lang-menu">
+                        <button type="button" class="lang-option" data-lang-option="it" onclick="selectLanguage('it')"><span>Italiano</span><span>IT</span></button>
+                        <button type="button" class="lang-option" data-lang-option="en" onclick="selectLanguage('en')"><span>English</span><span>EN</span></button>
+                        <button type="button" class="lang-option" data-lang-option="fr" onclick="selectLanguage('fr')"><span>Français</span><span>FR</span></button>
+                        <button type="button" class="lang-option" data-lang-option="es" onclick="selectLanguage('es')"><span>Español</span><span>ES</span></button>
+                    </div>
+                </div>
+                <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="Cambia tema">
                     <span id="themeIconWrap"></span>
                 </button>
-                <a href="index.html" class="nav-back">← Home</a>
+                <a href="index.html" class="back-home-link" data-i18n="backHome">← Torna alla home</a>
             </div>
         </nav>
     </div>
 
-    <main class="container">
-        <div class="page-head">
-            <div class="page-badge"><span class="page-badge-dot"></span><span>Rasoio &amp; Ramo • Booking</span></div>
-            <h1>Prenota un appuntamento</h1>
-            <p>Apri una sezione alla volta: scegli il barbiere, il trattamento oppure la data e l'orario sul calendario.</p>
-        </div>
-
-        <div class="confirmed-banner" id="confirmedBanner">
-            <div style="font-weight:700; color:var(--success); margin-bottom:4px;">Prenotazione confermata</div>
-            <div id="confirmedSummaryText" style="font-size:0.92rem;"></div>
-            <div class="banner-actions">
-                <a href="index.html" class="nav-back">Torna alla home e gestisci prenotazione</a>
-                <button type="button" class="btn-secondary-sm" onclick="cancelActiveBooking()">Annulla prenotazione</button>
+    <main class="page-wrap">
+        <div id="bookingFormWrapper">
+            <div class="page-head">
+                <div class="eyebrow" data-i18n="eyebrow">Prenotazione online</div>
+                <h1 data-i18n="title">Prenota il tuo posto in salone</h1>
+                <p data-i18n="subtitle">Scegli barbiere, trattamento, giorno e orario libero in meno di un minuto.</p>
             </div>
-        </div>
 
-        <form id="bookingForm" onsubmit="submitBooking(event)">
             <div class="booking-layout">
                 <div>
-                    <!-- 1. BARBIERE -->
-                    <div class="accordion-step" id="stepBarber">
-                        <button type="button" class="accordion-header" onclick="toggleAccordion('stepBarber')">
-                            <div class="accordion-title-wrap">
-                                <span class="accordion-kicker">Step 01</span>
-                                <span class="accordion-heading">Barbiere</span>
-                            </div>
-                            <span class="accordion-value" id="headerBarberVal">William</span>
-                        </button>
-                        <div class="accordion-body">
-                            <div class="option-grid" id="barberOptions">
-                                <button type="button" class="choice-btn active" data-barber="William" onclick="selectBarber(this)">
-                                    <strong>William</strong>
-                                    <span>Sfumature e tagli moderni</span>
-                                    <span class="choice-meta">Lun–Sab • Slot da 45 min</span>
-                                </button>
-                                <button type="button" class="choice-btn" data-barber="Nicola" onclick="selectBarber(this)">
-                                    <strong>Nicola</strong>
-                                    <span>Tagli classici e barba a rasoio</span>
-                                    <span class="choice-meta">Lun–Sab • Panno caldo &amp; lama</span>
-                                </button>
-                            </div>
+                    <!-- STEP 1: BARBIERE -->
+                    <div class="step-box">
+                        <div class="step-head">
+                            <span class="step-num">01</span>
+                            <h2 data-i18n="s1Title">Scegli il barbiere</h2>
+                        </div>
+                        <div class="choice-grid-2" id="barberChoices">
+                            <button type="button" class="choice-card selected" data-barber="William" onclick="selectBarber(this)">
+                                <div class="choice-top"><strong>William</strong><span class="choice-price">Master Barber</span></div>
+                                <span class="choice-sub" data-i18n="bWilliamSub">Sfumature moderne, forbice e styling</span>
+                            </button>
+                            <button type="button" class="choice-card" data-barber="Nicola" onclick="selectBarber(this)">
+                                <div class="choice-top"><strong>Nicola</strong><span class="choice-price">Senior Barber</span></div>
+                                <span class="choice-sub" data-i18n="bNicolaSub">Taglio classico, rasoio e panno caldo</span>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- 2. TRATTAMENTO -->
-                    <div class="accordion-step" id="stepService">
-                        <button type="button" class="accordion-header" onclick="toggleAccordion('stepService')">
-                            <div class="accordion-title-wrap">
-                                <span class="accordion-kicker">Step 02</span>
-                                <span class="accordion-heading">Trattamento capelli e barba</span>
-                            </div>
-                            <span class="accordion-value" id="headerServiceVal">Taglio capelli • €22</span>
-                        </button>
-                        <div class="accordion-body">
-                            <div class="option-grid" id="serviceOptions">
-                                <button type="button" class="choice-btn active" data-service="Taglio capelli" data-price="€22" data-duration="35 min" onclick="selectService(this)">
-                                    <strong>Taglio capelli</strong>
-                                    <span>Consulenza, lavaggio e styling • €22</span>
-                                    <span class="choice-meta">Durata: ~35 min</span>
-                                </button>
-                                <button type="button" class="choice-btn" data-service="Rifinitura barba" data-price="€15" data-duration="25 min" onclick="selectService(this)">
-                                    <strong>Rifinitura barba</strong>
-                                    <span>Panno caldo e definizione • €15</span>
-                                    <span class="choice-meta">Durata: ~25 min</span>
-                                </button>
-                                <button type="button" class="choice-btn" data-service="Taglio + Barba" data-price="€34" data-duration="55 min" onclick="selectService(this)">
-                                    <strong>Taglio + Barba</strong>
-                                    <span>Pacchetto completo in salone • €34</span>
-                                    <span class="choice-meta">Durata: ~55 min</span>
-                                </button>
-                                <button type="button" class="choice-btn" data-service="Ritocco veloce" data-price="€12" data-duration="20 min" onclick="selectService(this)">
-                                    <strong>Ritocco veloce</strong>
-                                    <span>Nuca, basette e contorni • €12</span>
-                                    <span class="choice-meta">Durata: ~20 min</span>
-                                </button>
-                            </div>
+                    <!-- STEP 2: SERVIZIO -->
+                    <div class="step-box">
+                        <div class="step-head">
+                            <span class="step-num">02</span>
+                            <h2 data-i18n="s2Title">Scegli il trattamento</h2>
+                        </div>
+                        <div class="choice-grid-2" id="serviceChoices">
+                            <button type="button" class="choice-card selected" data-service="Taglio capelli" data-price="€22" data-duration="35 min" onclick="selectService(this)">
+                                <div class="choice-top"><strong data-i18n="srvCut">Taglio capelli</strong><span class="choice-price">€22</span></div>
+                                <span class="choice-sub" data-i18n="srvCutSub">35 min • Consulenza, lavaggio e styling</span>
+                            </button>
+                            <button type="button" class="choice-card" data-service="Rifinitura barba" data-price="€15" data-duration="25 min" onclick="selectService(this)">
+                                <div class="choice-top"><strong data-i18n="srvBeard">Rifinitura barba</strong><span class="choice-price">€15</span></div>
+                                <span class="choice-sub" data-i18n="srvBeardSub">25 min • Panno caldo e definizione lama</span>
+                            </button>
+                            <button type="button" class="choice-card" data-service="Taglio + Barba" data-price="€34" data-duration="55 min" onclick="selectService(this)">
+                                <div class="choice-top"><strong data-i18n="srvCombo">Taglio + Barba</strong><span class="choice-price">€34</span></div>
+                                <span class="choice-sub" data-i18n="srvComboSub">55 min • Pacchetto completo in salone</span>
+                            </button>
+                            <button type="button" class="choice-card" data-service="Ritocco veloce" data-price="€12" data-duration="20 min" onclick="selectService(this)">
+                                <div class="choice-top"><strong data-i18n="srvTrim">Ritocco veloce</strong><span class="choice-price">€12</span></div>
+                                <span class="choice-sub" data-i18n="srvTrimSub">20 min • Nuca, basette e contorni</span>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- 3. DATA E ORA -->
-                    <div class="accordion-step open" id="stepDateTime">
-                        <button type="button" class="accordion-header" onclick="toggleAccordion('stepDateTime')">
-                            <div class="accordion-title-wrap">
-                                <span class="accordion-kicker">Step 03</span>
-                                <span class="accordion-heading">Data e ora</span>
-                            </div>
-                            <span class="accordion-value" id="headerDateTimeVal">Seleziona giorno e orario</span>
-                        </button>
-                        <div class="accordion-body">
-                            <div class="cal-top">
-                                <span class="cal-month-label" id="calMonthLabel"></span>
-                                <div class="cal-nav-group">
-                                    <button type="button" class="cal-nav-btn" onclick="changeYear(-1)" title="Anno precedente">« Anno</button>
-                                    <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)">‹ Mese</button>
-                                    <button type="button" class="cal-nav-btn" onclick="changeMonth(1)">Mese ›</button>
-                                    <button type="button" class="cal-nav-btn" onclick="changeYear(1)" title="Anno successivo">Anno »</button>
-                                </div>
-                            </div>
-
-                            <div class="cal-weekdays">
-                                <span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
-                            </div>
-                            <div class="cal-days-grid" id="calDaysGrid"></div>
-
-                            <div class="slots-label" id="slotsTitle">Orari disponibili per il barbiere</div>
-                            <div id="slotsContainer"></div>
+                    <!-- STEP 3: DATA E ORA -->
+                    <div class="step-box">
+                        <div class="step-head">
+                            <span class="step-num">03</span>
+                            <h2 data-i18n="s3Title">Data e fascia oraria</h2>
                         </div>
+                        <div class="date-row">
+                            <input type="date" id="bookingDate" class="date-input" onchange="onDateChange()">
+                            <span class="closed-note" id="closedDayMsg" data-i18n="closedMsg">Domenica e Lunedì il salone è chiuso. Seleziona un altro giorno.</span>
+                        </div>
+                        <div class="slots-grid" id="timeSlotsGrid"></div>
                     </div>
 
-                    <!-- 4. DATI E PAGAMENTO -->
-                    <div class="accordion-step" id="stepDetails">
-                        <button type="button" class="accordion-header" onclick="toggleAccordion('stepDetails')">
-                            <div class="accordion-title-wrap">
-                                <span class="accordion-kicker">Step 04</span>
-                                <span class="accordion-heading">Dati cliente e pagamento</span>
+                    <!-- STEP 4: DATI E PAGAMENTO -->
+                    <div class="step-box">
+                        <div class="step-head">
+                            <span class="step-num">04</span>
+                            <h2 data-i18n="s4Title">I tuoi dati e pagamento</h2>
+                        </div>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="clientName" data-i18n="nameLabel">Nome e cognome</label>
+                                <input type="text" id="clientName" placeholder="Marco Rossi">
                             </div>
-                            <span class="accordion-value" id="headerPaymentVal">In salone</span>
-                        </button>
-                        <div class="accordion-body">
-                            <div class="form-grid">
-                                <div class="field-group">
-                                    <label for="clientName">Nome e cognome</label>
-                                    <input type="text" id="clientName" placeholder="Il tuo nome" required>
-                                </div>
-                                <div class="field-group">
-                                    <label for="paymentMethod">Pagamento</label>
-                                    <select id="paymentMethod" onchange="updateSummary()">
-                                        <option value="In salone">In salone (contanti / POS)</option>
-                                        <option value="Carta online">Carta</option>
-                                    </select>
-                                </div>
+                            <div class="field">
+                                <label for="clientContact" data-i18n="contactLabel">Telefono o email</label>
+                                <input type="text" id="clientContact" placeholder="333 1234567">
                             </div>
-                            <div class="field-group" style="margin-bottom:0;">
-                                <label for="bookNotes">Note per il barbiere (opzionale)</label>
-                                <input type="text" id="bookNotes" placeholder="Es. low fade, panno caldo">
-                            </div>
+                        </div>
+
+                        <div class="choice-grid-2" style="margin-bottom:14px;" id="paymentChoices">
+                            <button type="button" class="choice-card selected" data-payment="In salone" onclick="selectPayment(this)">
+                                <div class="choice-top"><strong data-i18n="payShop">Pagamento in salone</strong></div>
+                                <span class="choice-sub" data-i18n="payShopSub">Contanti o POS al termine</span>
+                            </button>
+                            <button type="button" class="choice-card" data-payment="Carta / POS" onclick="selectPayment(this)">
+                                <div class="choice-top"><strong data-i18n="payCard">Carta / Contactless</strong></div>
+                                <span class="choice-sub" data-i18n="payCardSub">Preferenza pagamento elettronico</span>
+                            </button>
+                        </div>
+
+                        <div class="field" style="margin-bottom:0;">
+                            <label for="bookingNotes" data-i18n="notesLabel">Note per il barbiere (opzionale)</label>
+                            <textarea id="bookingNotes" rows="2" placeholder="Es. Sfumatura bassa a 0.5, barba corta"></textarea>
+                            <div class="style-autofill-tag" id="styleAutofillTag" data-i18n="styleLoaded">✓ Preferenze caricate dalla tua scheda "Il mio stile"</div>
                         </div>
                     </div>
                 </div>
 
+                <!-- RIEPILOGO -->
                 <aside class="summary-card">
-                    <div class="card-title">Riepilogo appuntamento</div>
-                    <div class="summary-line"><span>Salone</span><strong>Rasoio &amp; Ramo</strong></div>
-                    <div class="summary-line"><span>Barbiere</span><strong id="sumBarber">William</strong></div>
-                    <div class="summary-line"><span>Trattamento</span><strong id="sumService">Taglio capelli</strong></div>
-                    <div class="summary-line"><span>Durata stimata</span><strong id="sumDuration">35 min</strong></div>
-                    <div class="summary-line"><span>Data e ora</span><strong id="sumWhen">—</strong></div>
-                    <div class="summary-line"><span>Pagamento</span><strong id="sumPayment">In salone</strong></div>
-                    <div class="summary-total"><span>Totale</span><span id="sumPrice">€22</span></div>
-
-                    <div id="formFeedback" class="feedback-box" role="alert"></div>
-
-                    <div class="style-box" id="savedStyleBox"></div>
-                    <div class="history-box" id="bookingHistoryBox"></div>
-
-                    <button type="submit" class="btn-primary" id="submitBookingBtn">Conferma prenotazione</button>
+                    <h3 data-i18n="sumTitle">Riepilogo appuntamento</h3>
+                    <div class="sum-line"><span data-i18n="sumBarber">Barbiere</span><strong id="sumBarberVal">William</strong></div>
+                    <div class="sum-line"><span data-i18n="sumService">Trattamento</span><strong id="sumServiceVal">Taglio capelli</strong></div>
+                    <div class="sum-line"><span data-i18n="sumDuration">Durata</span><strong id="sumDurationVal">35 min</strong></div>
+                    <div class="sum-line"><span data-i18n="sumDate">Data e ora</span><strong id="sumDateTimeVal">—</strong></div>
+                    <div class="sum-line"><span data-i18n="sumPay">Pagamento</span><strong id="sumPayVal">In salone</strong></div>
+                    <div class="sum-total">
+                        <span data-i18n="sumTotal">Totale</span>
+                        <span id="sumPriceVal">€22</span>
+                    </div>
+                    <button type="button" class="btn-confirm" onclick="confirmBooking()" data-i18n="confirmBtn">Conferma prenotazione</button>
+                    <div class="err-text" id="bookingErrorMsg"></div>
                 </aside>
             </div>
-        </form>
+        </div>
+
+        <!-- CONFERMA -->
+        <div class="success-panel" id="successPanel">
+            <div class="success-badge">✓</div>
+            <h2 data-i18n="okTitle">Prenotazione confermata!</h2>
+            <p style="color:var(--muted); margin-top:6px;" data-i18n="okSub">Il tuo posto in salone è stato bloccato. Puoi gestirlo anche dalla home.</p>
+            <div class="success-details" id="successDetailsBox"></div>
+            <div class="success-actions">
+                <button type="button" class="btn-outline" onclick="downloadIcsFile()" data-i18n="icsBtn">Aggiungi al calendario (.ics)</button>
+                <a href="index.html" class="btn-confirm" style="width:auto; text-decoration:none;" data-i18n="backHome">← Torna alla home</a>
+            </div>
+        </div>
     </main>
 
     <script>
@@ -661,112 +630,200 @@
         const BOOKING_HISTORY_KEY = "bottega_del_taglio_prenotazioni";
         const STYLE_KEY = "rasoio_ramo_stile_cliente";
         const THEME_KEY = "rasoio_ramo_tema";
+        const LANG_KEY = "rasoio_ramo_lingua";
 
-        const todayObj = new Date();
-        todayObj.setHours(0, 0, 0, 0);
+        const ALL_SLOTS = [
+            "09:00", "09:40", "10:20", "11:00", "11:40", "12:20",
+            "14:30", "15:10", "15:50", "16:30", "17:10", "17:50", "18:30"
+        ];
 
-        let viewYear = todayObj.getFullYear();
-        let viewMonth = todayObj.getMonth();
-        let selectedDateStr = null;
-        let selectedTimeSlot = null;
-
+        let currentLang = "it";
+        let selectedBarber = "William";
         let selectedService = "Taglio capelli";
         let selectedPrice = "€22";
         let selectedDuration = "35 min";
-        let selectedBarber = "William";
+        let selectedTime = "";
+        let selectedPayment = "In salone";
+        let lastSavedBooking = null;
 
-        const barberBaseSlots = {
-            William: ["09:30", "10:15", "11:00", "15:00", "16:30", "18:00"],
-            Nicola: ["09:00", "10:00", "11:30", "14:30", "16:00", "17:30"]
+        const i18n = {
+            it: {
+                pageTitle: "Prenota — Rasoio & Ramo",
+                backHome: "← Torna alla home",
+                eyebrow: "Prenotazione online",
+                title: "Prenota il tuo posto in salone",
+                subtitle: "Scegli barbiere, trattamento, giorno e orario libero in meno di un minuto.",
+                s1Title: "Scegli il barbiere",
+                bWilliamSub: "Sfumature moderne, forbice e styling",
+                bNicolaSub: "Taglio classico, rasoio e panno caldo",
+                s2Title: "Scegli il trattamento",
+                srvCut: "Taglio capelli",
+                srvCutSub: "35 min • Consulenza, lavaggio e styling",
+                srvBeard: "Rifinitura barba",
+                srvBeardSub: "25 min • Panno caldo e definizione lama",
+                srvCombo: "Taglio + Barba",
+                srvComboSub: "55 min • Pacchetto completo in salone",
+                srvTrim: "Ritocco veloce",
+                srvTrimSub: "20 min • Nuca, basette e contorni",
+                s3Title: "Data e fascia oraria",
+                closedMsg: "Domenica e Lunedì il salone è chiuso. Seleziona un altro giorno.",
+                s4Title: "I tuoi dati e pagamento",
+                nameLabel: "Nome e cognome",
+                contactLabel: "Telefono o email",
+                payShop: "Pagamento in salone",
+                payShopSub: "Contanti o POS al termine",
+                payCard: "Carta / Contactless",
+                payCardSub: "Preferenza pagamento elettronico",
+                notesLabel: "Note per il barbiere (opzionale)",
+                styleLoaded: "✓ Preferenze caricate dalla tua scheda \"Il mio stile\"",
+                sumTitle: "Riepilogo appuntamento",
+                sumBarber: "Barbiere",
+                sumService: "Trattamento",
+                sumDuration: "Durata",
+                sumDate: "Data e ora",
+                sumPay: "Pagamento",
+                sumTotal: "Totale",
+                confirmBtn: "Conferma prenotazione",
+                errClosed: "Il salone è chiuso Domenica e Lunedì.",
+                errTime: "Seleziona una fascia oraria libera.",
+                errName: "Inserisci il tuo nome per la prenotazione.",
+                okTitle: "Prenotazione confermata!",
+                okSub: "Il tuo posto in salone è stato bloccato. Puoi gestirlo anche dalla home.",
+                icsBtn: "Aggiungi al calendario (.ics)"
+            },
+            en: {
+                pageTitle: "Book — Rasoio & Ramo",
+                backHome: "← Back to home",
+                eyebrow: "Online booking",
+                title: "Book your chair in the shop",
+                subtitle: "Pick your barber, service, date, and open slot in under a minute.",
+                s1Title: "Choose your barber",
+                bWilliamSub: "Modern fades, scissor work, and styling",
+                bNicolaSub: "Classic cuts, straight razor, and hot towel",
+                s2Title: "Choose your service",
+                srvCut: "Haircut",
+                srvCutSub: "35 min • Consultation, wash, and styling",
+                srvBeard: "Beard trim",
+                srvBeardSub: "25 min • Hot towel & razor detailing",
+                srvCombo: "Haircut + Beard",
+                srvComboSub: "55 min • Full grooming session",
+                srvTrim: "Quick cleanup",
+                srvTrimSub: "20 min • Neckline, sideburns, and edges",
+                s3Title: "Date & time slot",
+                closedMsg: "The shop is closed on Sunday and Monday. Please pick another day.",
+                s4Title: "Your details & payment",
+                nameLabel: "Full name",
+                contactLabel: "Phone or email",
+                payShop: "Pay in shop",
+                payShopSub: "Cash or card at checkout",
+                payCard: "Card / Contactless",
+                payCardSub: "Card payment preference",
+                notesLabel: "Notes for your barber (optional)",
+                styleLoaded: "✓ Loaded from your \"My style\" card",
+                sumTitle: "Booking summary",
+                sumBarber: "Barber",
+                sumService: "Service",
+                sumDuration: "Duration",
+                sumDate: "Date & time",
+                sumPay: "Payment",
+                sumTotal: "Total",
+                confirmBtn: "Confirm booking",
+                errClosed: "The shop is closed on Sunday and Monday.",
+                errTime: "Please select an available time slot.",
+                errName: "Please enter your name.",
+                okTitle: "Booking confirmed!",
+                okSub: "Your appointment is locked in. You can also manage it from the home page.",
+                icsBtn: "Add to calendar (.ics)"
+            },
+            fr: {
+                pageTitle: "Réserver — Rasoio & Ramo",
+                backHome: "← Retour à l'accueil",
+                eyebrow: "Réservation en ligne",
+                title: "Réservez votre fauteuil au salon",
+                subtitle: "Choisissez votre barbier, le soin, le jour et le créneau en moins d'une minute.",
+                s1Title: "Choisissez votre barbier",
+                bWilliamSub: "Dégradés modernes, ciseaux et coiffage",
+                bNicolaSub: "Coupe classique, rasoir et serviette chaude",
+                s2Title: "Choisissez votre prestation",
+                srvCut: "Coupe cheveux",
+                srvCutSub: "35 min • Conseil, shampoing et coiffage",
+                srvBeard: "Taille de barbe",
+                srvBeardSub: "25 min • Serviette chaude et contours",
+                srvCombo: "Coupe + Barbe",
+                srvComboSub: "55 min • Formule complète au salon",
+                srvTrim: "Retouche rapide",
+                srvTrimSub: "20 min • Nuque, pattes et contours",
+                s3Title: "Date et créneau horaire",
+                closedMsg: "Le salon est fermé dimanche et lundi. Choisissez un autre jour.",
+                s4Title: "Vos coordonnées et paiement",
+                nameLabel: "Nom et prénom",
+                contactLabel: "Téléphone ou e-mail",
+                payShop: "Paiement au salon",
+                payShopSub: "Espèces ou carte sur place",
+                payCard: "Carte / Sans contact",
+                payCardSub: "Préférence paiement par carte",
+                notesLabel: "Notes pour le barbier (optionnel)",
+                styleLoaded: "✓ Préférences chargées depuis « Mon style »",
+                sumTitle: "Récapitulatif",
+                sumBarber: "Barbier",
+                sumService: "Prestation",
+                sumDuration: "Durée",
+                sumDate: "Date et heure",
+                sumPay: "Paiement",
+                sumTotal: "Total",
+                confirmBtn: "Confirmer la réservation",
+                errClosed: "Le salon est fermé dimanche et lundi.",
+                errTime: "Veuillez sélectionner un créneau disponible.",
+                errName: "Veuillez saisir votre nom.",
+                okTitle: "Réservation confirmée !",
+                okSub: "Votre créneau est réservé. Vous pouvez le gérer depuis l'accueil.",
+                icsBtn: "Ajouter au calendrier (.ics)"
+            },
+            es: {
+                pageTitle: "Reservar — Rasoio & Ramo",
+                backHome: "← Volver al inicio",
+                eyebrow: "Reserva online",
+                title: "Reserva tu silla en la barbería",
+                subtitle: "Elige barbero, servicio, día y horario disponible en menos de un minuto.",
+                s1Title: "Elige tu barbero",
+                bWilliamSub: "Degradados modernos, tijera y styling",
+                bNicolaSub: "Corte clásico, navaja y toalla caliente",
+                s2Title: "Elige el tratamiento",
+                srvCut: "Corte de cabello",
+                srvCutSub: "35 min • Asesoría, lavado y peinado",
+                srvBeard: "Arreglo de barba",
+                srvBeardSub: "25 min • Toalla caliente y perfilado",
+                srvCombo: "Corte + Barba",
+                srvComboSub: "55 min • Sesión completa en barbería",
+                srvTrim: "Retoque rápido",
+                srvTrimSub: "20 min • Nuca, patillas y contornos",
+                s3Title: "Fecha y horario",
+                closedMsg: "Domingo y lunes la barbería está cerrada. Elige otro día.",
+                s4Title: "Tus datos y pago",
+                nameLabel: "Nombre y apellido",
+                contactLabel: "Teléfono o correo",
+                payShop: "Pago en la barbería",
+                payShopSub: "Efectivo o tarjeta al finalizar",
+                payCard: "Tarjeta / Contactless",
+                payCardSub: "Preferencia de pago con tarjeta",
+                notesLabel: "Notas para el barbero (opcional)",
+                styleLoaded: "✓ Preferencias cargadas desde «Mi estilo»",
+                sumTitle: "Resumen de la cita",
+                sumBarber: "Barbero",
+                sumService: "Tratamiento",
+                sumDuration: "Duración",
+                sumDate: "Fecha y hora",
+                sumPay: "Pago",
+                sumTotal: "Total",
+                confirmBtn: "Confirmar reserva",
+                errClosed: "La barbería cierra domingo y lunes.",
+                errTime: "Selecciona un horario disponible.",
+                errName: "Escribe tu nombre para la reserva.",
+                okTitle: "¡Reserva confirmada!",
+                okSub: "Tu cita ha quedado reservada. También puedes gestionarla desde el inicio.",
+                icsBtn: "Añadir al calendario (.ics)"
+            }
         };
-
-        function getActiveUserEmail() {
-            try {
-                const u = JSON.parse(localStorage.getItem(USER_KEY) || "null");
-                return u && u.email ? u.email.trim().toLowerCase() : "";
-            } catch (_) {
-                return "";
-            }
-        }
-
-        function computeBookingState(item) {
-            if (!item) return "upcoming";
-            if (item.status === "cancelled") return "cancelled";
-            if (item.date) {
-                const [y, m, d] = String(item.date).split("-").map(Number);
-                if (y && m && d) {
-                    const dt = new Date(y, m - 1, d);
-                    dt.setHours(0, 0, 0, 0);
-                    if (dt < todayObj) return "past";
-                }
-            }
-            return "upcoming";
-        }
-
-        function toIsoDate(y, m, d) {
-            return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-        }
-
-        function getBookedSlotsSet(barber, isoDate) {
-            const booked = new Set();
-            try {
-                const list = JSON.parse(localStorage.getItem(BOOKING_HISTORY_KEY) || "[]");
-                if (Array.isArray(list)) {
-                    list.forEach((item) => {
-                        if (!item || item.barber !== barber || item.status === "cancelled") return;
-                        if (item.date && item.time && item.date === isoDate) {
-                            booked.add(item.time);
-                        } else if (typeof item.dateText === "string" && item.dateText.startsWith(`${isoDate} alle `)) {
-                            booked.add(item.dateText.split(" alle ")[1].trim());
-                        }
-                    });
-                }
-            } catch (_) {}
-
-            try {
-                const active = JSON.parse(localStorage.getItem(BOOKING_KEY) || "null");
-                if (active && active.barber === barber && active.status !== "cancelled") {
-                    if (active.date && active.time && active.date === isoDate) {
-                        booked.add(active.time);
-                    } else if (typeof active.dateText === "string" && active.dateText.startsWith(`${isoDate} alle `)) {
-                        booked.add(active.dateText.split(" alle ")[1].trim());
-                    }
-                }
-            } catch (_) {}
-
-            return booked;
-        }
-
-        function getAvailableSlots(barber, isoDate) {
-            if (!isoDate) return [];
-            const base = barberBaseSlots[barber] || barberBaseSlots.William;
-            const booked = getBookedSlotsSet(barber, isoDate);
-            return base.filter((slot) => !booked.has(slot));
-        }
-
-        function isSoldOutForBarber(barber, isoDate) {
-            return getAvailableSlots(barber, isoDate).length === 0;
-        }
-
-        function setFeedback(message) {
-            const box = document.getElementById("formFeedback");
-            if (!message) {
-                box.className = "feedback-box";
-                box.textContent = "";
-                return;
-            }
-            box.className = "feedback-box error";
-            box.textContent = message;
-        }
-
-        function toggleAccordion(stepId) {
-            const target = document.getElementById(stepId);
-            const willOpen = !target.classList.contains("open");
-            document.querySelectorAll(".accordion-step").forEach((el) => el.classList.remove("open"));
-            if (willOpen) {
-                target.classList.add("open");
-            }
-        }
 
         function updateThemeIcon() {
             const isLight = document.body.classList.contains("light-theme");
@@ -783,319 +840,321 @@
             updateThemeIcon();
         }
 
-        function selectBarber(btn) {
-            document.querySelectorAll("#barberOptions .choice-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            selectedBarber = btn.getAttribute("data-barber");
-            selectedTimeSlot = null;
-            setFeedback("");
-            renderCalendar();
-            renderSlotsForSelectedDate();
+        function toggleLangMenu(event) {
+            if (event) event.stopPropagation();
+            const picker = document.getElementById("langPicker");
+            if (picker) picker.classList.toggle("open");
+        }
+
+        function selectLanguage(lang) {
+            localStorage.setItem(LANG_KEY, lang);
+            applyLang(lang);
+            const picker = document.getElementById("langPicker");
+            if (picker) picker.classList.remove("open");
+        }
+
+        function applyLang(lang) {
+            currentLang = i18n[lang] ? lang : "it";
+            const dict = i18n[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = dict.pageTitle;
+            const codeEl = document.getElementById("currentLangCode");
+            if (codeEl) codeEl.textContent = currentLang.toUpperCase();
+
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+            document.querySelectorAll("[data-lang-option]").forEach((btn) => {
+                btn.classList.toggle("active", btn.getAttribute("data-lang-option") === currentLang);
+            });
             updateSummary();
+        }
+
+        function formatDateInput(d) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, "0");
+            const day = String(d.getDate()).padStart(2, "0");
+            return `${y}-${m}-${day}`;
+        }
+
+        function getNextOpenDate() {
+            const d = new Date();
+            while (d.getDay() === 0 || d.getDay() === 1) {
+                d.setDate(d.getDate() + 1);
+            }
+            return d;
+        }
+
+        function isClosedDay(dateStr) {
+            if (!dateStr) return true;
+            const [y, m, d] = dateStr.split("-").map(Number);
+            const dt = new Date(y, m - 1, d);
+            const dow = dt.getDay();
+            return dow === 0 || dow === 1;
+        }
+
+        function getOccupiedSlots(dateStr, barber) {
+            const occupied = new Set();
+            try {
+                const history = JSON.parse(localStorage.getItem(BOOKING_HISTORY_KEY) || "[]");
+                if (Array.isArray(history)) {
+                    history.forEach((b) => {
+                        if (b && b.status !== "cancelled" && b.date === dateStr && b.barber === barber && b.time) {
+                            occupied.add(b.time);
+                        }
+                    });
+                }
+                const active = JSON.parse(localStorage.getItem(BOOKING_KEY) || "null");
+                if (active && active.status !== "cancelled" && active.date === dateStr && active.barber === barber && active.time) {
+                    occupied.add(active.time);
+                }
+            } catch (_) {}
+            return occupied;
+        }
+
+        function renderTimeSlots() {
+            const grid = document.getElementById("timeSlotsGrid");
+            const closedMsg = document.getElementById("closedDayMsg");
+            const dateVal = document.getElementById("bookingDate").value;
+            if (!grid) return;
+
+            if (isClosedDay(dateVal)) {
+                if (closedMsg) closedMsg.style.display = "inline";
+                grid.innerHTML = "";
+                selectedTime = "";
+                updateSummary();
+                return;
+            }
+            if (closedMsg) closedMsg.style.display = "none";
+
+            const occupied = getOccupiedSlots(dateVal, selectedBarber);
+            const now = new Date();
+            const todayStr = formatDateInput(now);
+            const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+            let firstAvailable = "";
+            grid.innerHTML = ALL_SLOTS.map((slot) => {
+                const [hh, mm] = slot.split(":").map(Number);
+                const slotMin = hh * 60 + mm;
+                const isPastToday = dateVal === todayStr && slotMin <= nowMinutes + 15;
+                const disabled = occupied.has(slot) || isPastToday;
+                if (!disabled && !firstAvailable) firstAvailable = slot;
+                return `<button type="button" class="slot-btn" data-slot="${slot}" ${disabled ? "disabled" : ""} onclick="selectSlot('${slot}')">${slot}</button>`;
+            }).join("");
+
+            if (selectedTime) {
+                const stillValid = grid.querySelector(`.slot-btn[data-slot="${selectedTime}"]:not(:disabled)`);
+                if (!stillValid) selectedTime = firstAvailable;
+            } else {
+                selectedTime = firstAvailable;
+            }
+
+            if (selectedTime) {
+                const activeBtn = grid.querySelector(`.slot-btn[data-slot="${selectedTime}"]`);
+                if (activeBtn) activeBtn.classList.add("selected");
+            }
+            updateSummary();
+        }
+
+        function selectBarber(btn) {
+            document.querySelectorAll("#barberChoices .choice-card").forEach((c) => c.classList.remove("selected"));
+            btn.classList.add("selected");
+            selectedBarber = btn.getAttribute("data-barber") || "William";
+            renderTimeSlots();
         }
 
         function selectService(btn) {
-            document.querySelectorAll("#serviceOptions .choice-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            selectedService = btn.getAttribute("data-service");
-            selectedPrice = btn.getAttribute("data-price");
+            document.querySelectorAll("#serviceChoices .choice-card").forEach((c) => c.classList.remove("selected"));
+            btn.classList.add("selected");
+            selectedService = btn.getAttribute("data-service") || "Taglio capelli";
+            selectedPrice = btn.getAttribute("data-price") || "€22";
             selectedDuration = btn.getAttribute("data-duration") || "35 min";
-            setFeedback("");
             updateSummary();
         }
 
-        function changeMonth(delta) {
-            const d = new Date(viewYear, viewMonth + delta, 1);
-            viewYear = d.getFullYear();
-            viewMonth = d.getMonth();
-            renderCalendar();
+        function selectPayment(btn) {
+            document.querySelectorAll("#paymentChoices .choice-card").forEach((c) => c.classList.remove("selected"));
+            btn.classList.add("selected");
+            selectedPayment = btn.getAttribute("data-payment") || "In salone";
+            updateSummary();
         }
 
-        function changeYear(delta) {
-            const nextYear = viewYear + delta;
-            if (nextYear < todayObj.getFullYear()) return;
-            viewYear = nextYear;
-            renderCalendar();
-        }
-
-        function renderCalendar() {
-            const labelEl = document.getElementById("calMonthLabel");
-            const gridEl = document.getElementById("calDaysGrid");
-            const firstOfMonth = new Date(viewYear, viewMonth, 1);
-            const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-
-            labelEl.textContent = firstOfMonth.toLocaleDateString("it-IT", { month: "long", year: "numeric" });
-            gridEl.innerHTML = "";
-
-            const startOffset = (firstOfMonth.getDay() + 6) % 7;
-            for (let i = 0; i < startOffset; i++) {
-                const spacer = document.createElement("div");
-                gridEl.appendChild(spacer);
-            }
-
-            for (let day = 1; day <= daysInMonth; day++) {
-                const cellDate = new Date(viewYear, viewMonth, day);
-                cellDate.setHours(0, 0, 0, 0);
-                const iso = toIsoDate(viewYear, viewMonth, day);
-                const isPast = cellDate < todayObj;
-                const soldOut = !isPast && isSoldOutForBarber(selectedBarber, iso);
-
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "cal-day-btn";
-                if (selectedDateStr === iso) btn.classList.add("selected");
-                if (soldOut) btn.classList.add("soldout");
-                if (isPast) btn.disabled = true;
-
-                btn.innerHTML = `<span class="cal-day-num">${day}</span>` + (soldOut
-                    ? `<span class="soldout-badge"><span class="soldout-dot"></span>Sold out</span>`
-                    : "");
-
-                if (!isPast) {
-                    btn.addEventListener("click", () => {
-                        selectedDateStr = iso;
-                        selectedTimeSlot = null;
-                        setFeedback("");
-                        renderCalendar();
-                        renderSlotsForSelectedDate();
-                        updateSummary();
-                    });
-                }
-
-                gridEl.appendChild(btn);
-            }
-        }
-
-        function renderSlotsForSelectedDate() {
-            const titleEl = document.getElementById("slotsTitle");
-            const container = document.getElementById("slotsContainer");
-
-            if (!selectedDateStr) {
-                titleEl.textContent = `Seleziona un giorno per vedere gli orari di ${selectedBarber}`;
-                container.innerHTML = "";
-                return;
-            }
-
-            const [y, m, d] = selectedDateStr.split("-").map(Number);
-            const prettyDate = new Date(y, m - 1, d).toLocaleDateString("it-IT", {
-                weekday: "short", day: "numeric", month: "long", year: "numeric"
+        function selectSlot(slot) {
+            selectedTime = slot;
+            document.querySelectorAll("#timeSlotsGrid .slot-btn").forEach((b) => {
+                b.classList.toggle("selected", b.getAttribute("data-slot") === slot);
             });
-            titleEl.textContent = `Orari disponibili • ${selectedBarber} (${prettyDate})`;
-
-            const slots = getAvailableSlots(selectedBarber, selectedDateStr);
-            if (!slots.length) {
-                container.innerHTML = `
-                    <div class="soldout-notice">
-                        <span class="soldout-dot"></span>
-                        <span>Sold out: tutte le fasce orarie di ${selectedBarber} in questa data sono già occupate.</span>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = `<div class="slots-grid">${slots.map((slot) => `
-                <button type="button" class="slot-btn ${selectedTimeSlot === slot ? "active" : ""}" onclick="selectTimeSlot('${slot}')">${slot}</button>
-            `).join("")}</div>`;
+            updateSummary();
         }
 
-        function selectTimeSlot(slot) {
-            selectedTimeSlot = slot;
-            setFeedback("");
-            renderSlotsForSelectedDate();
-            updateSummary();
+        function onDateChange() {
+            renderTimeSlots();
+        }
+
+        function formatReadableDate(dateStr, timeStr) {
+            if (!dateStr) return "—";
+            const [y, m, d] = dateStr.split("-").map(Number);
+            const dt = new Date(y, m - 1, d);
+            const localeMap = { it: "it-IT", en: "en-US", fr: "fr-FR", es: "es-ES" };
+            const formatted = dt.toLocaleDateString(localeMap[currentLang] || "it-IT", {
+                weekday: "short",
+                day: "2-digit",
+                month: "short"
+            });
+            return timeStr ? `${formatted} • ${timeStr}` : formatted;
         }
 
         function updateSummary() {
-            const pVal = document.getElementById("paymentMethod").value;
-            const whenLabel = (selectedDateStr && selectedTimeSlot)
-                ? `${selectedDateStr} • ${selectedTimeSlot}`
-                : (selectedDateStr ? `${selectedDateStr} (scegli ora)` : "—");
-
-            document.getElementById("headerBarberVal").textContent = selectedBarber;
-            document.getElementById("headerServiceVal").textContent = `${selectedService} • ${selectedPrice}`;
-            document.getElementById("headerDateTimeVal").textContent = whenLabel;
-            document.getElementById("headerPaymentVal").textContent = pVal;
-
-            document.getElementById("sumBarber").textContent = selectedBarber;
-            document.getElementById("sumService").textContent = selectedService;
-            document.getElementById("sumDuration").textContent = selectedDuration;
-            document.getElementById("sumWhen").textContent = whenLabel;
-            document.getElementById("sumPayment").textContent = pVal;
-            document.getElementById("sumPrice").textContent = selectedPrice;
+            const dateVal = document.getElementById("bookingDate").value;
+            document.getElementById("sumBarberVal").textContent = selectedBarber;
+            document.getElementById("sumServiceVal").textContent = selectedService;
+            document.getElementById("sumDurationVal").textContent = selectedDuration;
+            document.getElementById("sumDateTimeVal").textContent = formatReadableDate(dateVal, selectedTime);
+            document.getElementById("sumPayVal").textContent = selectedPayment;
+            document.getElementById("sumPriceVal").textContent = selectedPrice;
         }
 
-        function renderBookingHistory() {
-            const box = document.getElementById("bookingHistoryBox");
-            if (!box) return;
+        function prefillClientData() {
             try {
-                const list = JSON.parse(localStorage.getItem(BOOKING_HISTORY_KEY) || "[]");
-                if (!Array.isArray(list) || !list.length) {
-                    box.style.display = "none";
-                    return;
+                const user = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+                if (user) {
+                    const nameEl = document.getElementById("clientName");
+                    const contactEl = document.getElementById("clientContact");
+                    if (nameEl && user.name) nameEl.value = user.name;
+                    if (contactEl && user.email) contactEl.value = user.email;
                 }
-                const labelMap = {
-                    upcoming: { text: "In arrivo", cls: "status-upcoming" },
-                    past: { text: "Passata", cls: "status-past" },
-                    cancelled: { text: "Annullata", cls: "status-cancelled" }
-                };
-                box.style.display = "block";
-                box.innerHTML = `<strong style="color:var(--text);">Storico prenotazioni:</strong>` + list.slice(0, 4).map((item) => {
-                    const st = computeBookingState(item);
-                    const badge = labelMap[st] || labelMap.upcoming;
-                    return `
-                        <div class="history-item">
-                            <div>
-                                <strong style="color:var(--text);">${item.service}</strong> · ${item.barber}
-                                <span class="status-chip ${badge.cls}">${badge.text}</span><br>
-                                <span>${item.dateText}</span>
-                            </div>
-                            <strong style="color:var(--pill-text);">${item.price}</strong>
-                        </div>
-                    `;
-                }).join("");
-            } catch (_) {
-                box.style.display = "none";
-            }
-        }
-
-        function cancelActiveBooking() {
-            let active = null;
-            try {
-                active = JSON.parse(localStorage.getItem(BOOKING_KEY) || "null");
             } catch (_) {}
 
-            localStorage.removeItem(BOOKING_KEY);
-
-            if (active) {
-                try {
-                    const list = JSON.parse(localStorage.getItem(BOOKING_HISTORY_KEY) || "[]");
-                    if (Array.isArray(list)) {
-                        const updated = list.map((item) => {
-                            if (active.createdAt && item.createdAt === active.createdAt) {
-                                return { ...item, status: "cancelled" };
-                            }
-                            if (!active.createdAt && item.dateText === active.dateText && item.barber === active.barber) {
-                                return { ...item, status: "cancelled" };
-                            }
-                            return item;
-                        });
-                        localStorage.setItem(BOOKING_HISTORY_KEY, JSON.stringify(updated));
-                    }
-                } catch (_) {}
-            }
-
-            document.getElementById("confirmedBanner").style.display = "none";
-            setFeedback("");
-            renderCalendar();
-            renderSlotsForSelectedDate();
-            renderBookingHistory();
+            try {
+                const style = JSON.parse(localStorage.getItem(STYLE_KEY) || "null");
+                if (style && (style.cut || style.beard || style.notes)) {
+                    const parts = [];
+                    if (style.cut) parts.push(`Taglio: ${style.cut}`);
+                    if (style.beard) parts.push(`Barba: ${style.beard}`);
+                    if (style.notes) parts.push(style.notes);
+                    const notesEl = document.getElementById("bookingNotes");
+                    const tagEl = document.getElementById("styleAutofillTag");
+                    if (notesEl) notesEl.value = parts.join(" | ");
+                    if (tagEl) tagEl.style.display = "block";
+                }
+            } catch (_) {}
         }
 
-        function submitBooking(e) {
-            e.preventDefault();
-            const nameVal = document.getElementById("clientName").value.trim();
+        function confirmBooking() {
+            const errEl = document.getElementById("bookingErrorMsg");
+            const dict = i18n[currentLang] || i18n.it;
+            const dateVal = document.getElementById("bookingDate").value;
+            const clientName = (document.getElementById("clientName").value || "").trim();
+            const clientContact = (document.getElementById("clientContact").value || "").trim();
+            const notes = (document.getElementById("bookingNotes").value || "").trim();
 
-            if (!selectedDateStr || !selectedTimeSlot) {
-                toggleAccordion("stepDateTime");
-                renderSlotsForSelectedDate();
-                setFeedback("Seleziona un giorno disponibile e un orario sul calendario prima di confermare.");
+            if (isClosedDay(dateVal)) {
+                errEl.textContent = dict.errClosed;
+                return;
+            }
+            if (!selectedTime) {
+                errEl.textContent = dict.errTime;
+                return;
+            }
+            if (!clientName) {
+                errEl.textContent = dict.errName;
                 return;
             }
 
-            if (!nameVal) {
-                toggleAccordion("stepDetails");
-                setFeedback("Inserisci nome e cognome per completare la prenotazione.");
-                return;
-            }
-
-            if (!getAvailableSlots(selectedBarber, selectedDateStr).includes(selectedTimeSlot)) {
-                selectedTimeSlot = null;
-                renderCalendar();
-                renderSlotsForSelectedDate();
-                updateSummary();
-                setFeedback("Questo orario non è più disponibile per la data selezionata.");
-                return;
-            }
-
-            setFeedback("");
-            const pVal = document.getElementById("paymentMethod").value;
-            const notesVal = document.getElementById("bookNotes").value.trim();
-            const userEmail = getActiveUserEmail();
-
+            errEl.textContent = "";
             const bookingObj = {
-                service: selectedService,
                 barber: selectedBarber,
-                duration: selectedDuration,
-                date: selectedDateStr,
-                time: selectedTimeSlot,
-                dateText: `${selectedDateStr} alle ${selectedTimeSlot}`,
-                payment: pVal,
+                service: selectedService,
                 price: selectedPrice,
-                clientName: nameVal,
-                userEmail: userEmail,
-                notes: notesVal,
+                duration: selectedDuration,
+                date: dateVal,
+                time: selectedTime,
+                dateText: formatReadableDate(dateVal, selectedTime),
+                clientName,
+                clientContact,
+                payment: selectedPayment,
+                notes,
                 status: "upcoming",
-                addedToCalendar: true,
                 createdAt: new Date().toISOString()
             };
 
             localStorage.setItem(BOOKING_KEY, JSON.stringify(bookingObj));
-
             try {
                 const prev = JSON.parse(localStorage.getItem(BOOKING_HISTORY_KEY) || "[]");
-                const nextList = [bookingObj, ...(Array.isArray(prev) ? prev : [])].slice(0, 50);
-                localStorage.setItem(BOOKING_HISTORY_KEY, JSON.stringify(nextList));
+                const next = [bookingObj, ...(Array.isArray(prev) ? prev : [])].slice(0, 40);
+                localStorage.setItem(BOOKING_HISTORY_KEY, JSON.stringify(next));
             } catch (_) {}
 
-            selectedTimeSlot = null;
-            document.getElementById("confirmedSummaryText").textContent =
-                `${nameVal} — ${selectedService} con ${selectedBarber} (${bookingObj.dateText}, ${selectedPrice}).`;
-            document.getElementById("confirmedBanner").style.display = "block";
-            renderCalendar();
-            renderSlotsForSelectedDate();
-            renderBookingHistory();
-            updateSummary();
+            lastSavedBooking = bookingObj;
+            document.getElementById("bookingFormWrapper").style.display = "none";
+            const successPanel = document.getElementById("successPanel");
+            const detailsBox = document.getElementById("successDetailsBox");
+            detailsBox.innerHTML = `
+                <div><strong>${bookingObj.service}</strong> — ${bookingObj.barber}</div>
+                <div style="color:var(--muted); margin-top:4px;">${bookingObj.dateText} • ${bookingObj.duration} • ${bookingObj.price}</div>
+                <div style="color:var(--pill-text); margin-top:6px;">${bookingObj.clientName} (${bookingObj.payment})</div>
+            `;
+            successPanel.classList.add("show");
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        (function initBookingPage() {
-            if (localStorage.getItem(THEME_KEY) === "light") document.body.classList.add("light-theme");
+        function downloadIcsFile() {
+            if (!lastSavedBooking) return;
+            const [y, m, d] = lastSavedBooking.date.split("-").map(Number);
+            const [hh, mm] = lastSavedBooking.time.split(":").map(Number);
+            const start = new Date(y, m - 1, d, hh, mm, 0);
+            const durMin = parseInt(lastSavedBooking.duration, 10) || 35;
+            const end = new Date(start.getTime() + durMin * 60000);
+
+            const toIcs = (dt) => dt.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+            const ics = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Rasoio & Ramo//Booking//IT",
+                "BEGIN:VEVENT",
+                `UID:${Date.now()}@rasoioeramo.it`,
+                `DTSTAMP:${toIcs(new Date())}`,
+                `DTSTART:${toIcs(start)}`,
+                `DTEND:${toIcs(end)}`,
+                `SUMMARY:${lastSavedBooking.service} (${lastSavedBooking.barber}) - Rasoio & Ramo`,
+                "LOCATION:Via Roma 15, Centro",
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "appuntamento-rasoio-ramo.ics";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        document.addEventListener("click", () => {
+            const picker = document.getElementById("langPicker");
+            if (picker) picker.classList.remove("open");
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem(THEME_KEY) === "light") {
+                document.body.classList.add("light-theme");
+            }
             updateThemeIcon();
 
-            const daysInCurrentMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-            for (let day = todayObj.getDate(); day <= daysInCurrentMonth; day++) {
-                const candidateIso = toIsoDate(viewYear, viewMonth, day);
-                if (!isSoldOutForBarber(selectedBarber, candidateIso)) {
-                    selectedDateStr = candidateIso;
-                    break;
-                }
-            }
-            if (!selectedDateStr) {
-                selectedDateStr = toIsoDate(viewYear, viewMonth, todayObj.getDate());
-            }
+            const savedLang = localStorage.getItem(LANG_KEY) || "it";
+            applyLang(savedLang);
 
-            try {
-                const u = JSON.parse(localStorage.getItem(USER_KEY) || "null");
-                if (u && u.name) document.getElementById("clientName").value = u.name;
-            } catch (_) {}
+            const dateInput = document.getElementById("bookingDate");
+            const todayStr = formatDateInput(new Date());
+            const defaultStr = formatDateInput(getNextOpenDate());
+            dateInput.min = todayStr;
+            dateInput.value = defaultStr;
 
-            try {
-                const st = JSON.parse(localStorage.getItem(STYLE_KEY) || "null");
-                if (st && (st.cut || st.beard)) {
-                    const box = document.getElementById("savedStyleBox");
-                    box.style.display = "block";
-                    box.innerHTML = `<strong style="color:var(--text);">Il tuo stile salvato:</strong><br>${st.cut ? "Taglio: " + st.cut + "<br>" : ""}${st.beard ? "Barba: " + st.beard : ""}`;
-                    if (!document.getElementById("bookNotes").value) {
-                        document.getElementById("bookNotes").value = [st.cut, st.beard].filter(Boolean).join(" | ");
-                    }
-                }
-            } catch (_) {}
-
-            renderCalendar();
-            renderSlotsForSelectedDate();
-            renderBookingHistory();
-            updateSummary();
-        })();
+            prefillClientData();
+            renderTimeSlots();
+        });
     </script>
 </body>
 </html>
